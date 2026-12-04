@@ -1,0 +1,47 @@
+# types/
+
+本目录保存 ammo.js 的 TypeScript 类型与 DNA/BVH 序列化封装，便于追踪绑定变化、在项目中直接复用。
+
+| 文件 | 来源 | 说明 |
+| --- | --- | --- |
+| `ammo.d.ts` | 由 `ammo.idl` 生成 | 与 `EXPORTED_FUNCTIONS` / WebIDL 绑定一一对应，**不要手改** |
+| `ammo-dna-native.d.ts` | 手写 | `ammo_dna_api.cpp` 的 `extern "C"` API 声明 |
+| `AmmoDna.ts` | 手写 | DNA/BVH 的薄封装（writer/reader/bvh/buffer 生命周期） |
+| `gen-ammo-dts.js` | 工具 | 从 `../ammo.idl` 重新生成 `ammo.d.ts` |
+| `tsconfig.json` | 工具 | 用 `tsc --noEmit` 校验以上三个 TS 文件 |
+
+## 重新生成 ammo.d.ts
+
+```powershell
+npm i -D webidl2ts@1.0.4 typescript@4.0.5
+node types/gen-ammo-dts.js
+```
+
+必须使用 **webidl2ts 1.0.4 + typescript 4.0.5**：
+
+- `webidl2ts` 1.0.4 的 `printEmscriptenModule` 调用的是 TS 4.0 风格的
+  `ts.createTypeParameterDeclaration('T')` 与 `ts.createFunctionDeclaration(..., string, ...)`，
+  在 TS 4.9+ 下会抛 `TypeError: Cannot create property 'pos' on string 'T'`；
+- `webidl2ts` 自带的 yargs CLI 在 Node 24 下会报
+  `Error: invalid arguments: missing required property "description"`，
+  所以 `gen-ammo-dts.js` 绕开 CLI，直接调用 `parseIDL` / `convertIDL` / `printEmscriptenModule`。
+
+生成后提交 `ammo.d.ts` 的 diff，这样 IDL 与类型定义始终同步、可审查。
+
+## 校验
+
+```powershell
+npx tsc -p types/tsconfig.json
+```
+
+## 与 DNA 构建的对应关系
+
+`ammo.d.ts` 只覆盖 WebIDL 绑定；DNA API（`_ammo_dna_*` / `_ammo_bvh_*`）由
+`ammo_dna_api.cpp` 通过 `EXPORTED_FUNCTIONS` 直接挂在 `Ammo` 模块上，
+因此类型写在 `ammo-dna-native.d.ts`，运行期由 `AmmoDna.ts` 消费。
+
+改 `ammo_dna_api.cpp` 的签名时，要同步修改：
+
+1. `ammo-dna-native.d.ts`
+2. `AmmoDna.ts` 中的 `AmmoDnaModule`
+3. `types/README.md` 的 API 语义说明（如有变化）
