@@ -1013,6 +1013,8 @@ interface btDiscreteDynamicsWorld {
 
   void addConstraint(btTypedConstraint constraint, optional boolean disableCollisionsBetweenLinkedBodies);
   void removeConstraint(btTypedConstraint constraint);
+  long getNumConstraints();
+  btTypedConstraint getConstraint(long index);
 
   long stepSimulation(float timeStep, optional long maxSubSteps, optional float fixedTimeStep);
 

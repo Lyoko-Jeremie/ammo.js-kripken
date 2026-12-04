@@ -45,3 +45,14 @@ npx tsc -p types/tsconfig.json
 1. `ammo-dna-native.d.ts`
 2. `AmmoDna.ts` 中的 `AmmoDnaModule`
 3. `types/README.md` 的 API 语义说明（如有变化）
+
+## constraints（约束）序列化
+
+`writeScene(world, flags)` 的 `flags` bit0 为 1 时，会把 world 里的 constraint 一并写入：
+
+- 写端要求 body 先写（constraint 的 `rbA/rbB` 是引用，靠 body 的序列化注册）；
+- 读端 `AmmoDnaReader` 有两种用法：
+  - 不传 `world`：读回后手动 `world.addConstraint(c, true)`；
+  - 传 `world`：`load()` 时自动 `addRigidBody` / `addConstraint`。
+- 读端支持 `P2P / Hinge / ConeTwist / D6 / D6Spring / Slider / Gear`；`Fixed / D6Spring2 / Contact` 没有对应 case。
+

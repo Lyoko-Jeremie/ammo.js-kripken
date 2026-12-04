@@ -30,11 +30,14 @@ export interface AmmoDnaModule {
   _ammo_dna_writer_destroy(handle: number): void;
 
   _ammo_dna_reader_create(): number;
+  _ammo_dna_reader_create_with_world(world: number): number;
   _ammo_dna_reader_load(handle: number, data: number, len: number): number;
   _ammo_dna_reader_num_shapes(handle: number): number;
   _ammo_dna_reader_shape(handle: number, index: number): number;
   _ammo_dna_reader_num_bodies(handle: number): number;
   _ammo_dna_reader_body(handle: number, index: number): number;
+  _ammo_dna_reader_num_constraints(handle: number): number;
+  _ammo_dna_reader_constraint(handle: number, index: number): number;
   _ammo_dna_reader_destroy(handle: number): void;
 
   _ammo_bvh_size(shape: number): number;
@@ -85,7 +88,7 @@ export class AmmoDnaWriter {
     return this;
   }
 
-  /** flags 目前保留，bit0 预留给 constraints。 */
+  /** flags bit0 = 同时写 constraints（要求 body 先写进同一 scene）。 */
   writeScene(world: AmmoPtr, flags = 0): this {
     this.ammo._ammo_dna_writer_write_scene(this.handle, world.ptr, flags);
     return this;
@@ -113,8 +116,14 @@ export class AmmoDnaWriter {
 export class AmmoDnaReader {
   private handle: number;
 
-  constructor(private readonly ammo: AmmoDnaModule) {
-    this.handle = ammo._ammo_dna_reader_create();
+  /**
+   * @param world 可选；传入时读回的 body / constraint 会自动加入该 world，
+   *              否则只创建对象，需调用方手动 addRigidBody / addConstraint。
+   */
+  constructor(private readonly ammo: AmmoDnaModule, world?: AmmoPtr) {
+    this.handle = world
+      ? ammo._ammo_dna_reader_create_with_world(world.ptr)
+      : ammo._ammo_dna_reader_create();
     assertHandle(this.handle, 'reader_create');
   }
 
@@ -140,6 +149,10 @@ export class AmmoDnaReader {
     return this.ammo._ammo_dna_reader_num_bodies(this.handle);
   }
 
+  get numConstraints(): number {
+    return this.ammo._ammo_dna_reader_num_constraints(this.handle);
+  }
+
   /** 返回 wasm 指针；调用方用 Ammo.wrapPointer(ptr, 具体类型) 包装。 */
   shape(index: number): number {
     return this.ammo._ammo_dna_reader_shape(this.handle, index);
@@ -147,6 +160,10 @@ export class AmmoDnaReader {
 
   body(index: number): number {
     return this.ammo._ammo_dna_reader_body(this.handle, index);
+  }
+
+  constraint(index: number): number {
+    return this.ammo._ammo_dna_reader_constraint(this.handle, index);
   }
 
   dispose(): void {

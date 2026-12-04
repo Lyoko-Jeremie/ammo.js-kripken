@@ -34,12 +34,16 @@ export interface AmmoDnaNative {
 
   // ---- Reader ----------------------------------------------------------
   _ammo_dna_reader_create(): number;
+  /** 读回时把 body / constraint 直接加入 world。 */
+  _ammo_dna_reader_create_with_world(world: number): number;
   /** 返回 0 表示解析失败（文件损坏、版本不符、类型不支持）。 */
   _ammo_dna_reader_load(handle: number, data: number, len: number): number;
   _ammo_dna_reader_num_shapes(handle: number): number;
   _ammo_dna_reader_shape(handle: number, index: number): number;
   _ammo_dna_reader_num_bodies(handle: number): number;
   _ammo_dna_reader_body(handle: number, index: number): number;
+  _ammo_dna_reader_num_constraints(handle: number): number;
+  _ammo_dna_reader_constraint(handle: number, index: number): number;
   _ammo_dna_reader_destroy(handle: number): void;
 
   // ---- BVH（原地序列化） ------------------------------------------------

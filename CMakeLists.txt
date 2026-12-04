@@ -50,7 +50,7 @@ set(EMCC_ARGS
   -O3
   -s ALLOW_MEMORY_GROWTH=${ALLOW_MEMORY_GROWTH}
   -s ALLOW_TABLE_GROWTH=1
-  -s EXPORTED_FUNCTIONS=["_malloc","_ammo_dna_writer_create","_ammo_dna_writer_start","_ammo_dna_writer_write_shape","_ammo_dna_writer_write_body","_ammo_dna_writer_write_compound","_ammo_dna_writer_write_scene","_ammo_dna_writer_finish","_ammo_dna_writer_buffer","_ammo_dna_writer_size","_ammo_dna_writer_destroy","_ammo_dna_reader_create","_ammo_dna_reader_load","_ammo_dna_reader_num_shapes","_ammo_dna_reader_shape","_ammo_dna_reader_num_bodies","_ammo_dna_reader_body","_ammo_dna_reader_destroy","_ammo_bvh_size","_ammo_bvh_serialize","_ammo_bvh_deserialize","_ammo_bvh_from_shape","_ammo_bvh_to_shape","_ammo_dna_alloc","_ammo_dna_free","_ammo_dna_version"]
+  -s EXPORTED_FUNCTIONS=["_malloc","_ammo_dna_writer_create","_ammo_dna_writer_start","_ammo_dna_writer_write_shape","_ammo_dna_writer_write_body","_ammo_dna_writer_write_compound","_ammo_dna_writer_write_scene","_ammo_dna_writer_finish","_ammo_dna_writer_buffer","_ammo_dna_writer_size","_ammo_dna_writer_destroy","_ammo_dna_reader_create","_ammo_dna_reader_create_with_world","_ammo_dna_reader_load","_ammo_dna_reader_num_shapes","_ammo_dna_reader_shape","_ammo_dna_reader_num_bodies","_ammo_dna_reader_body","_ammo_dna_reader_num_constraints","_ammo_dna_reader_constraint","_ammo_dna_reader_destroy","_ammo_bvh_size","_ammo_bvh_serialize","_ammo_bvh_deserialize","_ammo_bvh_from_shape","_ammo_bvh_to_shape","_ammo_dna_alloc","_ammo_dna_free","_ammo_dna_version"]
   -s EXPORTED_RUNTIME_METHODS=["UTF8ToString"]
   -s EXTRA_EXPORTED_RUNTIME_METHODS=["addFunction","removeFunction"]
   -s EXPORT_NAME="Ammo"

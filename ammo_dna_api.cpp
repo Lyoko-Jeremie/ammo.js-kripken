@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "btBulletDynamicsCommon.h"
+#include "BulletDynamics/ConstraintSolver/btTypedConstraint.h"
 #include "BulletCollision/CollisionShapes/btBvhTriangleMeshShape.h"
 #include "BulletCollision/CollisionShapes/btOptimizedBvh.h"
 #include "LinearMath/btSerializer.h"
@@ -29,6 +30,8 @@ struct AmmoDnaWriter {
 
 struct AmmoDnaReader {
     btBulletWorldImporter* imp = nullptr;
+    // 非空时，load 会把 body/constraint 直接挂到这个 world
+    btDynamicsWorld* world = nullptr;
     // loadFileFromMemory() 可能就地做 endian 转换，因此必须持有可写副本
     std::vector<char> data;
 };
@@ -68,7 +71,7 @@ AMMO_DNA_EXPORT void ammo_dna_writer_write_compound(void* handle, void* shape) {
     ((btCollisionShape*)shape)->serializeSingleShape(w->ser);
 }
 
-// flags: bit0 = 写 constraints（首版未实现，保留位）
+// flags: bit0 = 同时写 constraints（body 必须先写，constraint 用 rbA/rbB 引用它们）
 AMMO_DNA_EXPORT void ammo_dna_writer_write_scene(void* handle, void* world, int flags) {
     AmmoDnaWriter* w = (AmmoDnaWriter*)handle;
     btDynamicsWorld* dw = (btDynamicsWorld*)world;
@@ -79,7 +82,16 @@ AMMO_DNA_EXPORT void ammo_dna_writer_write_scene(void* handle, void* world, int 
         }
         obj->serializeSingleObject(w->ser);
     }
-    (void)flags;
+    if (flags & 1) {
+        // btTypedConstraint 没有 serializeSingleObject，手动写 chunk
+        for (int i = 0; i < dw->getNumConstraints(); ++i) {
+            btTypedConstraint* c = dw->getConstraint(i);
+            int len = c->calculateSerializeBufferSize();
+            btChunk* chunk = w->ser->allocate(len, 1);
+            const char* type = c->serialize(chunk->m_oldPtr, w->ser);
+            w->ser->finalizeChunk(chunk, type, BT_CONSTRAINT_CODE, (void*)c);
+        }
+    }
 }
 
 AMMO_DNA_EXPORT int ammo_dna_writer_finish(void* handle) {
@@ -112,6 +124,13 @@ AMMO_DNA_EXPORT void* ammo_dna_reader_create() {
     return new AmmoDnaReader();
 }
 
+// 读回时把 body / constraint 直接加入这个 world
+AMMO_DNA_EXPORT void* ammo_dna_reader_create_with_world(void* world) {
+    AmmoDnaReader* r = new AmmoDnaReader();
+    r->world = (btDynamicsWorld*)world;
+    return r;
+}
+
 AMMO_DNA_EXPORT int ammo_dna_reader_load(void* handle, void* data, int len) {
     AmmoDnaReader* r = (AmmoDnaReader*)handle;
     if (r->imp) {
@@ -120,7 +139,7 @@ AMMO_DNA_EXPORT int ammo_dna_reader_load(void* handle, void* data, int len) {
         r->imp = nullptr;
     }
     r->data.assign((const char*)data, (const char*)data + len);
-    r->imp = new btBulletWorldImporter(nullptr);
+    r->imp = new btBulletWorldImporter(r->world);
     return r->imp->loadFileFromMemory(r->data.data(), len) ? 1 : 0;
 }
 
@@ -142,6 +161,16 @@ AMMO_DNA_EXPORT int ammo_dna_reader_num_bodies(void* handle) {
 AMMO_DNA_EXPORT void* ammo_dna_reader_body(void* handle, int index) {
     AmmoDnaReader* r = (AmmoDnaReader*)handle;
     return r->imp ? r->imp->getRigidBodyByIndex(index) : nullptr;
+}
+
+AMMO_DNA_EXPORT int ammo_dna_reader_num_constraints(void* handle) {
+    AmmoDnaReader* r = (AmmoDnaReader*)handle;
+    return r->imp ? r->imp->getNumConstraints() : 0;
+}
+
+AMMO_DNA_EXPORT void* ammo_dna_reader_constraint(void* handle, int index) {
+    AmmoDnaReader* r = (AmmoDnaReader*)handle;
+    return r->imp ? r->imp->getConstraintByIndex(index) : nullptr;
 }
 
 AMMO_DNA_EXPORT void ammo_dna_reader_destroy(void* handle) {

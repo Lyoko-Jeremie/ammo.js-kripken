@@ -984,6 +984,8 @@ declare module Ammo {
         removeRigidBody(body: btRigidBody): void;
         addConstraint(constraint: btTypedConstraint, disableCollisionsBetweenLinkedBodies?: boolean): void;
         removeConstraint(constraint: btTypedConstraint): void;
+        getNumConstraints(): number;
+        getConstraint(index: number): btTypedConstraint;
         stepSimulation(timeStep: number, maxSubSteps?: number, fixedTimeStep?: number): number;
         setContactAddedCallback(funcpointer: number): void;
         setContactProcessedCallback(funcpointer: number): void;
