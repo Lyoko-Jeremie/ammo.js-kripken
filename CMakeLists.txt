@@ -10,12 +10,19 @@ set(AMMO_FRONT_MATTER_FILE ${CMAKE_CURRENT_SOURCE_DIR}/front-matter.js)
 set(AMMO_HEADER_FILE ${CMAKE_CURRENT_SOURCE_DIR}/ammo.h)
 set(AMMO_IDL_FILE ${CMAKE_CURRENT_SOURCE_DIR}/ammo.idl)
 set(AMMO_ONLOAD_FILE ${CMAKE_CURRENT_SOURCE_DIR}/onload.js)
+set(AMMO_DNA_API_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/ammo_dna_api.cpp)
 set(BULLET_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/bullet/src/)
 
 
 set(BULLET_TARGETS BulletCollision BulletDynamics BulletSoftBody LinearMath)
 foreach(_TARGET ${BULLET_TARGETS})
   list(APPEND BULLET_LIBS $<TARGET_FILE:${_TARGET}>)
+endforeach()
+
+# DNA 序列化需要 Bullet 的 Extras/Serialize（构建时传 -DBUILD_EXTRAS=ON）
+set(BULLET_EXTRA_TARGETS BulletFileLoader BulletWorldImporter)
+foreach(_TARGET ${BULLET_EXTRA_TARGETS})
+  list(APPEND BULLET_EXTRA_LIBS $<TARGET_FILE:${_TARGET}>)
 endforeach()
 
 # Disable bullet graphical benchmarks
@@ -43,7 +50,7 @@ set(EMCC_ARGS
   -O3
   -s ALLOW_MEMORY_GROWTH=${ALLOW_MEMORY_GROWTH}
   -s ALLOW_TABLE_GROWTH=1
-  -s EXPORTED_FUNCTIONS=["_malloc"]
+  -s EXPORTED_FUNCTIONS=["_malloc","_ammo_dna_writer_create","_ammo_dna_writer_start","_ammo_dna_writer_write_shape","_ammo_dna_writer_write_body","_ammo_dna_writer_write_compound","_ammo_dna_writer_write_scene","_ammo_dna_writer_finish","_ammo_dna_writer_buffer","_ammo_dna_writer_size","_ammo_dna_writer_destroy","_ammo_dna_reader_create","_ammo_dna_reader_load","_ammo_dna_reader_num_shapes","_ammo_dna_reader_shape","_ammo_dna_reader_num_bodies","_ammo_dna_reader_body","_ammo_dna_reader_destroy","_ammo_bvh_size","_ammo_bvh_serialize","_ammo_bvh_deserialize","_ammo_bvh_from_shape","_ammo_bvh_to_shape","_ammo_dna_alloc","_ammo_dna_free","_ammo_dna_version"]
   -s EXPORTED_RUNTIME_METHODS=["UTF8ToString"]
   -s EXTRA_EXPORTED_RUNTIME_METHODS=["addFunction","removeFunction"]
   -s EXPORT_NAME="Ammo"
@@ -99,14 +106,20 @@ add_custom_command(
   DEPENDS glue.cpp ${AMMO_HEADER_FILE}
   COMMENT "Building ammo bindings"
   VERBATIM)
-add_custom_target(ammo-bindings ALL DEPENDS glue.js glue.o)
+add_custom_command(
+  OUTPUT ammo_dna_api.o
+  COMMAND emcc ${AMMO_DNA_API_SOURCE} ${EMCC_GLUE_ARGS} -I${CMAKE_CURRENT_SOURCE_DIR}/bullet/Extras/Serialize -o ammo_dna_api.o
+  DEPENDS ${AMMO_DNA_API_SOURCE} ${AMMO_HEADER_FILE}
+  COMMENT "Building ammo DNA C API"
+  VERBATIM)
+add_custom_target(ammo-bindings ALL DEPENDS glue.js glue.o ammo_dna_api.o)
 
 
 #######################################
 add_custom_command(
   OUTPUT ammo.js
-  COMMAND emcc glue.o ${BULLET_LIBS} ${EMCC_JS_ARGS} -o ammo.js
-  DEPENDS ammo-bindings ${AMMO_FRONT_MATTER_FILE} ${AMMO_ONLOAD_FILE} ${BULLET_TARGETS}
+  COMMAND emcc glue.o ammo_dna_api.o ${BULLET_LIBS} ${BULLET_EXTRA_LIBS} ${EMCC_JS_ARGS} -o ammo.js
+  DEPENDS ammo-bindings ${AMMO_FRONT_MATTER_FILE} ${AMMO_ONLOAD_FILE} ${BULLET_TARGETS} ${BULLET_EXTRA_TARGETS}
   COMMENT "Building ammo javascript"
   VERBATIM)
 add_custom_target(ammo-javascript ALL DEPENDS ammo.js)
@@ -115,8 +128,8 @@ add_custom_target(ammo-javascript ALL DEPENDS ammo.js)
 #######################################
 add_custom_command(
   OUTPUT ammo.wasm.js ammo.wasm.wasm
-  COMMAND emcc glue.o ${BULLET_LIBS} ${EMCC_WASM_ARGS} -o ammo.wasm.js
-  DEPENDS ammo-bindings ${AMMO_FRONT_MATTER_FILE} ${AMMO_ONLOAD_FILE} ${BULLET_TARGETS}
+  COMMAND emcc glue.o ammo_dna_api.o ${BULLET_LIBS} ${BULLET_EXTRA_LIBS} ${EMCC_WASM_ARGS} -o ammo.wasm.js
+  DEPENDS ammo-bindings ${AMMO_FRONT_MATTER_FILE} ${AMMO_ONLOAD_FILE} ${BULLET_TARGETS} ${BULLET_EXTRA_TARGETS}
   COMMENT "Building ammo webassembly"
   VERBATIM)
 add_custom_target(ammo-wasm ALL DEPENDS ammo.wasm.js ammo.wasm.wasm)
