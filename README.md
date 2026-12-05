@@ -14,6 +14,13 @@ Demos
  * [Vehicle](https://rawcdn.githack.com/kripken/ammo.js/8f8b7187ef74994093318645e5e96b11d982688a/examples/webgl_demo_vehicle/index.html)
 
 
+Custom extensions
+-----------------
+
+ * [DNA / BVH serialization reference](docs/SERIALIZATION.md) — bindings, timing, ownership and limitations.
+ * [TypeScript wrappers](types/README.md) — generated Ammo typings plus the DNA/BVH wrappers.
+
+
 Overview
 --------
 

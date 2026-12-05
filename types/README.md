@@ -2,6 +2,8 @@
 
 本目录保存 ammo.js 的 TypeScript 类型与 DNA/BVH 序列化封装，便于追踪绑定变化、在项目中直接复用。
 
+> 序列化/反序列化的完整时序、所有权与限制见 [`../docs/SERIALIZATION.md`](../docs/SERIALIZATION.md)。
+
 | 文件 | 来源 | 说明 |
 | --- | --- | --- |
 | `ammo.d.ts` | 由 `ammo.idl` 生成 | 与 `EXPORTED_FUNCTIONS` / WebIDL 绑定一一对应，**不要手改** |
