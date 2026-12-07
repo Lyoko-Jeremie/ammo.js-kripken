@@ -220,6 +220,28 @@ $ npx ava --node-arguments inspect
 
 When no `AMMO_PATH` is defined, `builds/ammo.js` is tested by default.
 
+### Custom binding tests (`tests/`)
+
+The `tests/test-*.js` scripts exercise the extended bindings, the DNA/BVH C API and the
+callback bridges. They load a built `ammo.js` / `ammo.wasm.js`, so point `AMMO_DIR` at a
+build output directory (defaults to the script directory):
+
+```powershell
+$env:AMMO_DIR = 'p:\ammo-custom-build\20261205-0439'
+node tests/run-all.js
+```
+
+| Script | Covers |
+| --- | --- |
+| `tests/test-dna.js` | DNA shape/body/compound/scene/BVH, constraints, both reader modes |
+| `tests/test-refargs.js` | 3-argument `[Ref]` outputs (`getAabb`, `getChildAabb`, `addTriangle`) |
+| `tests/test-new-api.js` | P0 batch: shape/transform/quaternion/compound/hull/BVH/world/body queries |
+| `tests/test-full.js` | math, all shape types, rigid bodies, world, constraints, vehicles, GImpact |
+| `tests/test-softbody.js` | soft body world/helpers/rope/patch/ellipsoid/convex hull |
+| `tests/test-misc.js` | JSImplementation (DebugDrawer/MotionState), contact callbacks, manifold, broadphase, wrapper, GImpact algorithm |
+
+All scripts run each case against both the asm.js and the wasm build, and print
+`ALL ... PASS` with a non-zero exit code on failure.
 
 Running the Examples
 --------------------
