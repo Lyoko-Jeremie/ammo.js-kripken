@@ -36,6 +36,28 @@ node types/gen-ammo-dts.js
 npx tsc -p types/tsconfig.json
 ```
 
+## C++ Doxygen 注释自动注入
+
+`gen-ammo-dts.js` 会读取 `../docs/ammo-docs.json`，按「IDL 类名.成员名」把 Bullet 头文件里的 Doxygen 注释注入到 `ammo.d.ts`。
+
+生成/更新文档表：
+
+```powershell
+py -3 tools/extract-docs.py
+```
+
+需要 libclang（LLVM）与 `py -3 -m pip install clang`。当前提取结果：136 个接口、92 个类有注释、238/706 个成员（33.7%）。
+
+提取规则：
+
+- 只处理 `ammo.idl` 中出现的接口与成员，IDL 未导出的 C++ 成员不会进入结果；
+- 匹配顺序：精确名 → IDL 别名映射（`x`→`getX`、`op_mul`→`operator*`）→ 忽略大小写；
+- 同名重载优先取参数个数一致的签名；
+- 沿 C++ 基类向上查找继承成员，并按 IDL `implements` 复制父接口注释；
+- 过滤注释掉的旧代码（含 `;`/`{}` 的块）。
+
+没有 Doxygen 注释的成员（大量 getter/setter、车辆方法）保持无注释；需要时在 `ammo.idl` 写 `///`，由 IDL 注释通道补充。
+
 ## 与 DNA 构建的对应关系
 
 `ammo.d.ts` 只覆盖 WebIDL 绑定；DNA API（`_ammo_dna_*` / `_ammo_bvh_*`）由

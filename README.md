@@ -19,6 +19,7 @@ Custom extensions
 
  * [DNA / BVH serialization reference](docs/SERIALIZATION.md) — bindings, timing, ownership and limitations.
  * [TypeScript wrappers](types/README.md) — generated Ammo typings plus the DNA/BVH wrappers.
+ * [C++ Doxygen comments](docs/ammo-docs.json) — comments extracted from Bullet headers for the exported IDL surface.
 
 
 Overview

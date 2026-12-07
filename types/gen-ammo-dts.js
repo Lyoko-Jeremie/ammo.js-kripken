@@ -21,19 +21,75 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'ammo.idl');
 const OUT = path.join(__dirname, 'ammo.d.ts');
+const DOCS = path.join(ROOT, 'docs', 'ammo-docs.json');
+
+function setDoc(ts, node, text) {
+  const lines = String(text).split(/\r?\n/);
+  const body = lines.map((line, i) => (i === 0 ? '* ' : ' * ') + line).join('\n');
+  ts.setSyntheticLeadingComments(node, [{
+    kind: ts.SyntaxKind.MultiLineCommentTrivia,
+    text: body,
+    pos: -1,
+    end: -1,
+  }]);
+}
+
+/**
+ * 把 docs/ammo-docs.json 里的 JSDoc 注入到 webidl2ts 生成的 AST。
+ * 只按「IDL 类名.成员名」匹配，未出现在 json 里的成员保持原样。
+ */
+function injectDocs(tsModule, ast, docs) {
+  const classes = (docs && docs.classes) || {};
+  let count = 0;
+  const visit = (node) => {
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    if (tsModule.isClassDeclaration(node) && node.name) {
+      const entry = classes[node.name.text];
+      if (entry) {
+        if (entry.doc) {
+          setDoc(tsModule, node, entry.doc);
+          count += 1;
+        }
+        for (const member of node.members) {
+          if (!member.name) continue;
+          const key = member.name.text;
+          const text = entry.members && Object.prototype.hasOwnProperty.call(entry.members, key)
+            ? entry.members[key]
+            : undefined;
+          if (text) {
+            setDoc(tsModule, member, text);
+            count += 1;
+          }
+        }
+      }
+    }
+    tsModule.forEachChild(node, visit);
+  };
+  visit(ast);
+  console.log(`injected ${count} doc comments`);
+}
 
 async function main() {
   const { parseIDL } = require('webidl2ts/dist/parse-idl');
   const { convertIDL } = require('webidl2ts/dist/convert-idl');
   const { printEmscriptenModule } = require('webidl2ts/dist/print-ts');
   const { fixes } = require('webidl2ts/dist/fixes');
+  const tsModule = require('typescript');
 
   let idl = fs.readFileSync(SRC, 'utf8');
   idl = fixes.inheritance(idl);
   idl = fixes.array(idl);
   const parsed = await parseIDL(idl);
-  const ts = convertIDL(parsed, { emscripten: true, defaultExport: true, module: 'Ammo' });
-  const text = printEmscriptenModule('Ammo', ts, true);
+  const ast = convertIDL(parsed, { emscripten: true, defaultExport: true, module: 'Ammo' });
+  if (fs.existsSync(DOCS)) {
+    injectDocs(tsModule, ast, JSON.parse(fs.readFileSync(DOCS, 'utf8')));
+  } else {
+    console.warn(`docs file not found: ${DOCS}`);
+  }
+  const text = printEmscriptenModule('Ammo', ast, true);
   fs.writeFileSync(OUT, text);
   console.log(`written ${text.length} bytes -> ${OUT}`);
 }
