@@ -26,12 +26,13 @@ const DOCS = path.join(ROOT, 'docs', 'ammo-docs.json');
 function setDoc(ts, node, text) {
   const lines = String(text).split(/\r?\n/);
   const body = lines.map((line, i) => (i === 0 ? '* ' : ' * ') + line).join('\n');
-  ts.setSyntheticLeadingComments(node, [{
-    kind: ts.SyntaxKind.MultiLineCommentTrivia,
-    text: body,
-    pos: -1,
-    end: -1,
-  }]);
+  // hasTrailingNewLine=true 保证打印成 "*/" 后换行，而不是 "*/ class ..." 同行。
+  ts.addSyntheticLeadingComment(
+    node,
+    ts.SyntaxKind.MultiLineCommentTrivia,
+    body,
+    true,
+  );
 }
 
 /**
