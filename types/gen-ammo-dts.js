@@ -25,7 +25,8 @@ const DOCS = path.join(ROOT, 'docs', 'ammo-docs.json');
 
 function setDoc(ts, node, text) {
   const lines = String(text).split(/\r?\n/);
-  const body = lines.map((line, i) => (i === 0 ? '* ' : ' * ') + line).join('\n');
+  // 末尾换行让 "*/" 单独占一行，与 "/**" 对齐。
+  const body = lines.map((line, i) => (i === 0 ? '* ' : ' * ') + line).join('\n') + '\n ';
   // hasTrailingNewLine=true 保证打印成 "*/" 后换行，而不是 "*/ class ..." 同行。
   ts.addSyntheticLeadingComment(
     node,
