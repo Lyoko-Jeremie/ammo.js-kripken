@@ -85,6 +85,10 @@ interface btQuaternion {
   [Value] btQuaternion slerp([Const, Ref] btQuaternion q, float t);
   [Value] btVector3 getAxis();
   [Value] btQuaternion inverse();
+  void setEuler(float yaw, float pitch, float roll);
+  [Const] float getW();
+  [Const, Value] btQuaternion farthest([Const, Ref] btQuaternion qd);
+  [Const, Value] btQuaternion nearest([Const, Ref] btQuaternion qd);
   float getAngle();
   float getAngleShortestPath();
   float angle([Ref] btQuaternion q);
@@ -124,6 +128,7 @@ interface btTransform {
   void mult([Const, Ref] btTransform t1, [Const, Ref] btTransform t2);
   [Value] btTransform inverseTimes([Const, Ref] btTransform t);
   [Value] btTransform inverse();
+  [Const, Value] btVector3 invXform([Const, Ref] btVector3 inVec);
   [Operator="*=", Ref] btTransform op_mul([Ref] btTransform t);
 };
 
@@ -329,6 +334,9 @@ interface btCollisionShape {
   [Const] boolean isCompound();
   [Const] boolean isInfinite();
   [Const] long getShapeType();
+  [Const] DOMString getName();
+  [Const] boolean isPolyhedral();
+  [Const] float getContactBreakingThreshold(float defaultContactThresholdFactor);
   void getAabb([Const, Ref] btTransform t, [Ref] btVector3 aabbMin, [Ref] btVector3 aabbMax);
 };
 
@@ -454,6 +462,13 @@ interface btConvexHullShape {
   boolean initializePolyhedralFeatures(long shiftVerticesByMargin);
   void recalcLocalAabb();
   [Const] btConvexPolyhedron getConvexPolyhedron();
+  [Const] void getVertex(long index, [Ref] btVector3 vtx);
+  [Const] void getEdge(long index, [Ref] btVector3 pa, [Ref] btVector3 pb);
+  [Const] long getNumEdges();
+  [Const] long getNumPlanes();
+  [Const] long getNumPoints();
+  [Const, Value] btVector3 getScaledPoint(long index);
+  [Const] boolean isInside([Const, Ref] btVector3 pt, float tolerance);
 };
 btConvexHullShape implements btCollisionShape;
 
@@ -472,6 +487,9 @@ interface btCompoundShape {
   [Const] long getNumChildShapes();
   btCollisionShape getChildShape(long index);
   void updateChildTransform(long childIndex, [Const, Ref] btTransform newChildTransform, optional boolean shouldRecalculateLocalAabb);
+  [Const, Ref] btTransform getChildTransform(long index);
+  void recalculateLocalAabb();
+  [Const] long getUpdateRevision();
   void setMargin(float margin);
   float getMargin();
 };
@@ -528,6 +546,11 @@ btTriangleMeshShape implements btConcaveShape;
 
 interface btBvhTriangleMeshShape {
   void btBvhTriangleMeshShape(btStridingMeshInterface meshInterface, boolean useQuantizedAabbCompression, optional boolean buildBvh);
+  [Const] boolean getOwnsBvh();
+  [Const] boolean usesQuantizedAabbCompression();
+  void buildOptimizedBvh();
+  void refitTree([Const, Ref] btVector3 aabbMin, [Const, Ref] btVector3 aabbMax);
+  void partialRefitTree([Const, Ref] btVector3 aabbMin, [Const, Ref] btVector3 aabbMax);
 };
 btBvhTriangleMeshShape implements btTriangleMeshShape;
 
@@ -800,6 +823,9 @@ interface btRigidBody {
   void getAabb([Ref] btVector3 aabbMin, [Ref] btVector3 aabbMax);
   void applyGravity();
   [Const, Ref] btVector3 getGravity();
+  void proceedToTransform([Const, Ref] btTransform newTrans);
+  [Const] float computeImpulseDenominator([Const, Ref] btVector3 pos, [Const, Ref] btVector3 normal);
+  [Const] btTypedConstraint getConstraintRef(long index);
   void setGravity([Const, Ref] btVector3 acceleration);
   [Const] btBroadphaseProxy getBroadphaseProxy();
   void clearForces();
@@ -1016,6 +1042,18 @@ interface btDiscreteDynamicsWorld {
   void removeConstraint(btTypedConstraint constraint);
   long getNumConstraints();
   btTypedConstraint getConstraint(long index);
+
+  btCollisionWorld getCollisionWorld();
+  void applyGravity();
+  void clearForces();
+  void setNumTasks(long numTasks);
+  void synchronizeMotionStates();
+  void setSynchronizeAllMotionStates(boolean synchronizeAll);
+  [Const] boolean getSynchronizeAllMotionStates();
+  [Const] boolean getLatencyMotionStateInterpolation();
+  void addVehicle(btRaycastVehicle vehicle);
+  void removeVehicle(btRaycastVehicle vehicle);
+  void updateVehicles(float timeStep);
 
   long stepSimulation(float timeStep, optional long maxSubSteps, optional float fixedTimeStep);
 

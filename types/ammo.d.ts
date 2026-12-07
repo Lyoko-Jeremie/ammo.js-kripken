@@ -89,6 +89,10 @@ declare module Ammo {
         slerp(q: btQuaternion, t: number): btQuaternion;
         getAxis(): btVector3;
         inverse(): btQuaternion;
+        setEuler(yaw: number, pitch: number, roll: number): void;
+        getW(): number;
+        farthest(qd: btQuaternion): btQuaternion;
+        nearest(qd: btQuaternion): btQuaternion;
         getAngle(): number;
         getAngleShortestPath(): number;
         angle(q: btQuaternion): number;
@@ -124,6 +128,7 @@ declare module Ammo {
         mult(t1: btTransform, t2: btTransform): void;
         inverseTimes(t: btTransform): btTransform;
         inverse(): btTransform;
+        invXform(inVec: btVector3): btVector3;
         op_mul(t: btTransform): btTransform;
     }
     class btMotionState {
@@ -363,6 +368,9 @@ declare module Ammo {
         isCompound(): boolean;
         isInfinite(): boolean;
         getShapeType(): number;
+        getName(): string;
+        isPolyhedral(): boolean;
+        getContactBreakingThreshold(defaultContactThresholdFactor: number): number;
         getAabb(t: btTransform, aabbMin: btVector3, aabbMax: btVector3): void;
     }
     class btConvexShape extends btCollisionShape {
@@ -462,6 +470,13 @@ declare module Ammo {
         initializePolyhedralFeatures(shiftVerticesByMargin: number): boolean;
         recalcLocalAabb(): void;
         getConvexPolyhedron(): btConvexPolyhedron;
+        getVertex(index: number, vtx: btVector3): void;
+        getEdge(index: number, pa: btVector3, pb: btVector3): void;
+        getNumEdges(): number;
+        getNumPlanes(): number;
+        getNumPoints(): number;
+        getScaledPoint(index: number): btVector3;
+        isInside(pt: btVector3, tolerance: number): boolean;
     }
     class btShapeHull {
         constructor(shape: btConvexShape);
@@ -477,6 +492,9 @@ declare module Ammo {
         getNumChildShapes(): number;
         getChildShape(index: number): btCollisionShape;
         updateChildTransform(childIndex: number, newChildTransform: btTransform, shouldRecalculateLocalAabb?: boolean): void;
+        getChildTransform(index: number): btTransform;
+        recalculateLocalAabb(): void;
+        getUpdateRevision(): number;
         setMargin(margin: number): void;
         getMargin(): number;
     }
@@ -512,6 +530,11 @@ declare module Ammo {
     }
     class btBvhTriangleMeshShape extends btTriangleMeshShape {
         constructor(meshInterface: btStridingMeshInterface, useQuantizedAabbCompression: boolean, buildBvh?: boolean);
+        getOwnsBvh(): boolean;
+        usesQuantizedAabbCompression(): boolean;
+        buildOptimizedBvh(): void;
+        refitTree(aabbMin: btVector3, aabbMax: btVector3): void;
+        partialRefitTree(aabbMin: btVector3, aabbMax: btVector3): void;
     }
     class btScaledBvhTriangleMeshShape extends btConcaveShape {
         constructor(childShape: btBvhTriangleMeshShape, localScaling: btVector3);
@@ -779,6 +802,9 @@ declare module Ammo {
         getAabb(aabbMin: btVector3, aabbMax: btVector3): void;
         applyGravity(): void;
         getGravity(): btVector3;
+        proceedToTransform(newTrans: btTransform): void;
+        computeImpulseDenominator(pos: btVector3, normal: btVector3): number;
+        getConstraintRef(index: number): btTypedConstraint;
         setGravity(acceleration: btVector3): void;
         getBroadphaseProxy(): btBroadphaseProxy;
         clearForces(): void;
@@ -987,6 +1013,17 @@ declare module Ammo {
         removeConstraint(constraint: btTypedConstraint): void;
         getNumConstraints(): number;
         getConstraint(index: number): btTypedConstraint;
+        getCollisionWorld(): btCollisionWorld;
+        applyGravity(): void;
+        clearForces(): void;
+        setNumTasks(numTasks: number): void;
+        synchronizeMotionStates(): void;
+        setSynchronizeAllMotionStates(synchronizeAll: boolean): void;
+        getSynchronizeAllMotionStates(): boolean;
+        getLatencyMotionStateInterpolation(): boolean;
+        addVehicle(vehicle: btRaycastVehicle): void;
+        removeVehicle(vehicle: btRaycastVehicle): void;
+        updateVehicles(timeStep: number): void;
         stepSimulation(timeStep: number, maxSubSteps?: number, fixedTimeStep?: number): number;
         setContactAddedCallback(funcpointer: number): void;
         setContactProcessedCallback(funcpointer: number): void;
