@@ -173,6 +173,24 @@ To do this, you just have to install Docker and run:
 
 If you want to add arguments to cmake, you have to edit the `docker-compose.yml` file. 
 
+### 修改 `ammo.idl` 后必须强制重链
+
+`ammo.js` / `ammo.wasm.js` / `ammo.wasm.wasm` 的 custom command 只把 `glue.o` 放在 order-only 依赖里（`CMakeLists.txt` 中 `OUTPUT ammo.js` 的 `DEPENDS` 只有 `ammo-bindings`），所以改完 `ammo.idl` 后直接 `cmake --build builds` 只会重建 `glue.o`，**不会**重新链接产物，产物仍是旧的。必须删掉旧产物再构建：
+
+```bash
+$ rm -f builds/ammo.js builds/ammo.wasm.js builds/ammo.wasm.wasm
+$ cmake --build builds
+```
+
+PowerShell：
+
+```powershell
+Remove-Item -Force builds\ammo.js, builds\ammo.wasm.js, builds\ammo.wasm.wasm
+cmake --build builds
+```
+
+修改 `ammo.idl` 之外的文件（如 `ammo_dna_api.cpp`、`Bullet` 源码）不受此限制，glue/链接依赖会正常触发。
+
 Reducing Build Size
 -------------------
 
