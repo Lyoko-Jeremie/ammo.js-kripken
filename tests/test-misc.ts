@@ -1,4 +1,8 @@
 'use strict';
+declare function require(path: string): any;
+declare const process: any;
+declare const __dirname: string;
+declare const Buffer: any;
 
 // 杂项测试：角色控制器 / DebugDrawer / MotionState / 接触回调 /
 // broadphase / manifold / indexed mesh / 碰撞算法

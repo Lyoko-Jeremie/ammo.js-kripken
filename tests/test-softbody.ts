@@ -1,4 +1,8 @@
 'use strict';
+declare function require(path: string): any;
+declare const process: any;
+declare const __dirname: string;
+declare const Buffer: any;
 
 // 软体（btSoftBody / btSoftRigidDynamicsWorld / btSoftBodyHelpers）测试
 // 用法：node test-softbody.js

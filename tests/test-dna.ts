@@ -1,4 +1,8 @@
 'use strict';
+declare function require(path: string): any;
+declare const process: any;
+declare const __dirname: string;
+declare const Buffer: any;
 
 // Bullet DNA / BVH wasm C API 冒烟测试
 // 用法：node test-dna.js
@@ -9,7 +13,7 @@ const ammoDir = process.env.AMMO_DIR || __dirname;
 let pass = 0;
 let fail = 0;
 
-function check(name, cond, detail) {
+function check(name: string, cond: boolean, detail?: string) {
   if (cond) {
     pass++;
     console.log(`  [PASS] ${name}`);

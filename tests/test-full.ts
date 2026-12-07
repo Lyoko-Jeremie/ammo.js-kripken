@@ -1,4 +1,8 @@
 'use strict';
+declare function require(path: string): any;
+declare const process: any;
+declare const __dirname: string;
+declare const Buffer: any;
 
 // 全量绑定测试（数学 / 形状 / 刚体 / 世界 / 约束 / 车辆 / GImpact）
 // 用法：node test-full.js

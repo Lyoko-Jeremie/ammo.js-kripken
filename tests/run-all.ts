@@ -1,5 +1,9 @@
 // 依次运行全部测试脚本；任一脚本失败则整体退出码非 0。
 'use strict';
+declare function require(path: string): any;
+declare const process: any;
+declare const __dirname: string;
+declare const Buffer: any;
 
 const { spawnSync } = require('child_process');
 const path = require('path');

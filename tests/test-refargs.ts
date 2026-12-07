@@ -1,3 +1,7 @@
+declare function require(path: string): any;
+declare const process: any;
+declare const __dirname: string;
+declare const Buffer: any;
 // 验证恢复后的 btCollisionShape.getAabb（含三参数 [Ref]）与 btTriangleShapeEx.getAabb
 const path = require('path');
 const ammoDir = process.env.AMMO_DIR || __dirname;
