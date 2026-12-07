@@ -5,9 +5,9 @@
     "interfaces": 136,
     "classes_with_docs": 106,
     "classes_skipped": 21,
-    "members_total": 706,
-    "members_documented": 235,
-    "member_percent": 33.29
+    "members_total": 711,
+    "members_documented": 237,
+    "member_percent": 33.33
   },
   "skipped": [
     "ConcreteContactResultCallback",
@@ -6179,31 +6179,49 @@
           "doc": "",
           "idl": "void setLinearLowerLimit([Const, Ref] btVector3 linearLower);",
           "cpp": "void setLinearLowerLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:455"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:469"
         },
         "setLinearUpperLimit": {
           "doc": "",
           "idl": "void setLinearUpperLimit([Const, Ref] btVector3 linearUpper);",
           "cpp": "void setLinearUpperLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:465"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:479"
         },
         "setAngularLowerLimit": {
           "doc": "",
           "idl": "void setAngularLowerLimit([Const, Ref] btVector3 angularLower);",
           "cpp": "void setAngularLowerLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:475"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:489"
         },
         "setAngularUpperLimit": {
           "doc": "",
           "idl": "void setAngularUpperLimit([Const, Ref] btVector3 angularUpper);",
           "cpp": "void setAngularUpperLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:487"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:501"
         },
         "getFrameOffsetA": {
           "doc": "",
           "idl": "btTransform getFrameOffsetA();",
           "cpp": "const btTransform & getFrameOffsetA() const;",
           "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:392"
+        },
+        "setFrameOffsetA": {
+          "doc": "set frame offset for body A and refresh cached transforms immediately",
+          "idl": "void setFrameOffsetA([Const, Ref] btTransform frameOffset);",
+          "cpp": "void setFrameOffsetA(const btTransform &);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:414"
+        },
+        "setFrameOffsetB": {
+          "doc": "set frame offset for body B and refresh cached transforms immediately",
+          "idl": "void setFrameOffsetB([Const, Ref] btTransform frameOffset);",
+          "cpp": "void setFrameOffsetB(const btTransform &);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:421"
+        },
+        "getFrameOffsetB": {
+          "doc": "",
+          "idl": "btTransform getFrameOffsetB();",
+          "cpp": "const btTransform & getFrameOffsetB() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:397"
         },
         "enableFeedback": {
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
@@ -6309,41 +6327,71 @@
           "cpp": "void setDamping(int, btScalar);",
           "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:61"
         },
+        "getStiffness": {
+          "doc": "",
+          "idl": "float getStiffness(long index);",
+          "cpp": "btScalar getStiffness(int) const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:62"
+        },
+        "getDamping": {
+          "doc": "",
+          "idl": "float getDamping(long index);",
+          "cpp": "btScalar getDamping(int) const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:63"
+        },
         "setEquilibriumPoint": {
           "doc": "",
           "idl": "void setEquilibriumPoint();",
           "cpp": "void setEquilibriumPoint();",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:62"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:64"
         },
         "setLinearLowerLimit": {
           "doc": "",
           "idl": "void setLinearLowerLimit([Const, Ref] btVector3 linearLower);",
           "cpp": "void setLinearLowerLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:455"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:469"
         },
         "setLinearUpperLimit": {
           "doc": "",
           "idl": "void setLinearUpperLimit([Const, Ref] btVector3 linearUpper);",
           "cpp": "void setLinearUpperLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:465"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:479"
         },
         "setAngularLowerLimit": {
           "doc": "",
           "idl": "void setAngularLowerLimit([Const, Ref] btVector3 angularLower);",
           "cpp": "void setAngularLowerLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:475"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:489"
         },
         "setAngularUpperLimit": {
           "doc": "",
           "idl": "void setAngularUpperLimit([Const, Ref] btVector3 angularUpper);",
           "cpp": "void setAngularUpperLimit(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:487"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:501"
         },
         "getFrameOffsetA": {
           "doc": "",
           "idl": "btTransform getFrameOffsetA();",
           "cpp": "const btTransform & getFrameOffsetA() const;",
           "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:392"
+        },
+        "setFrameOffsetA": {
+          "doc": "set frame offset for body A and refresh cached transforms immediately",
+          "idl": "void setFrameOffsetA([Const, Ref] btTransform frameOffset);",
+          "cpp": "void setFrameOffsetA(const btTransform &);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:414"
+        },
+        "setFrameOffsetB": {
+          "doc": "set frame offset for body B and refresh cached transforms immediately",
+          "idl": "void setFrameOffsetB([Const, Ref] btTransform frameOffset);",
+          "cpp": "void setFrameOffsetB(const btTransform &);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:421"
+        },
+        "getFrameOffsetB": {
+          "doc": "",
+          "idl": "btTransform getFrameOffsetB();",
+          "cpp": "const btTransform & getFrameOffsetB() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:397"
         },
         "enableFeedback": {
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",

@@ -16,6 +16,7 @@ const files = [
   'test-full.js',
   'test-softbody.js',
   'test-misc.js',
+  'test-constraint-extra.js',
 ];
 
 let failed = 0;

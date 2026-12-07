@@ -245,6 +245,7 @@ node tests/build/run-all.js
 | `tests/test-full.ts` | math, all shape types, rigid bodies, world, constraints, vehicles, GImpact |
 | `tests/test-softbody.ts` | soft body world/helpers/rope/patch/ellipsoid/convex hull |
 | `tests/test-misc.ts` | JSImplementation (DebugDrawer/MotionState), contact callbacks, manifold, broadphase, wrapper, GImpact algorithm |
+| `tests/test-constraint-extra.ts` | 6Dof frame-offset setters, spring stiffness/damping getters, P2P m_setting write-back |
 
 All scripts run each case against both the asm.js and the wasm build, and print
 `ALL ... PASS` with a non-zero exit code on failure.

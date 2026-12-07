@@ -410,6 +410,20 @@ public:
     	return m_frameInB;
     }
 
+    ///set frame offset for body A and refresh cached transforms immediately
+    void setFrameOffsetA(const btTransform & frameOffset)
+    {
+        m_frameInA = frameOffset;
+        calculateTransforms();
+    }
+
+    ///set frame offset for body B and refresh cached transforms immediately
+    void setFrameOffsetB(const btTransform & frameOffset)
+    {
+        m_frameInB = frameOffset;
+        calculateTransforms();
+    }
+
 
 	//! performs Jacobian calculation, and also calculates angle differences and axis
     virtual void	buildJacobian();

@@ -898,6 +898,9 @@ interface btGeneric6DofConstraint {
   void setAngularLowerLimit([Const, Ref] btVector3 angularLower);
   void setAngularUpperLimit([Const, Ref] btVector3 angularUpper);
   [Const, Ref] btTransform getFrameOffsetA();
+  void setFrameOffsetA([Const, Ref] btTransform frameOffset);
+  void setFrameOffsetB([Const, Ref] btTransform frameOffset);
+  [Const, Ref] btTransform getFrameOffsetB();
 };
 btGeneric6DofConstraint implements btTypedConstraint;
 
@@ -907,6 +910,8 @@ interface btGeneric6DofSpringConstraint {
   void enableSpring(long index, boolean onOff);
   void setStiffness(long index, float stiffness);
   void setDamping(long index, float damping);
+  [Const] float getStiffness(long index);
+  [Const] float getDamping(long index);
   void setEquilibriumPoint(long index, float val);
   void setEquilibriumPoint(long index);
   void setEquilibriumPoint();

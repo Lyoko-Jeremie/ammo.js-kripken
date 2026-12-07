@@ -2652,25 +2652,39 @@ declare module Ammo {
         constructor(rbA: btRigidBody, rbB: btRigidBody, frameInA: btTransform, frameInB: btTransform, useLinearFrameReferenceFrameA: boolean);
         constructor(rbB: btRigidBody, frameInB: btTransform, useLinearFrameReferenceFrameB: boolean);
         /** @remarks IDL: `void setLinearLowerLimit([Const, Ref] btVector3 linearLower);`
-         * @remarks C++: `void setLinearLowerLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:455)
+         * @remarks C++: `void setLinearLowerLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:469)
          */
         setLinearLowerLimit(linearLower: btVector3): void;
         /** @remarks IDL: `void setLinearUpperLimit([Const, Ref] btVector3 linearUpper);`
-         * @remarks C++: `void setLinearUpperLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:465)
+         * @remarks C++: `void setLinearUpperLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:479)
          */
         setLinearUpperLimit(linearUpper: btVector3): void;
         /** @remarks IDL: `void setAngularLowerLimit([Const, Ref] btVector3 angularLower);`
-         * @remarks C++: `void setAngularLowerLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:475)
+         * @remarks C++: `void setAngularLowerLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:489)
          */
         setAngularLowerLimit(angularLower: btVector3): void;
         /** @remarks IDL: `void setAngularUpperLimit([Const, Ref] btVector3 angularUpper);`
-         * @remarks C++: `void setAngularUpperLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:487)
+         * @remarks C++: `void setAngularUpperLimit(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:501)
          */
         setAngularUpperLimit(angularUpper: btVector3): void;
         /** @remarks IDL: `btTransform getFrameOffsetA();`
          * @remarks C++: `const btTransform & getFrameOffsetA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:392)
          */
         getFrameOffsetA(): btTransform;
+        /** set frame offset for body A and refresh cached transforms immediately
+         * @remarks IDL: `void setFrameOffsetA([Const, Ref] btTransform frameOffset);`
+         * @remarks C++: `void setFrameOffsetA(const btTransform &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:414)
+         */
+        setFrameOffsetA(frameOffset: btTransform): void;
+        /** set frame offset for body B and refresh cached transforms immediately
+         * @remarks IDL: `void setFrameOffsetB([Const, Ref] btTransform frameOffset);`
+         * @remarks C++: `void setFrameOffsetB(const btTransform &);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:421)
+         */
+        setFrameOffsetB(frameOffset: btTransform): void;
+        /** @remarks IDL: `btTransform getFrameOffsetB();`
+         * @remarks C++: `const btTransform & getFrameOffsetB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofConstraint.h:397)
+         */
+        getFrameOffsetB(): btTransform;
     }
     /** DOF index used in enableSpring() and setStiffness() means:
      * 0 : translation X
@@ -2697,16 +2711,24 @@ declare module Ammo {
          * @remarks C++: `void setDamping(int, btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:61)
          */
         setDamping(index: number, damping: number): void;
+        /** @remarks IDL: `float getStiffness(long index);`
+         * @remarks C++: `btScalar getStiffness(int) const;` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:62)
+         */
+        getStiffness(index: number): number;
+        /** @remarks IDL: `float getDamping(long index);`
+         * @remarks C++: `btScalar getDamping(int) const;` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:63)
+         */
+        getDamping(index: number): number;
         /** @remarks IDL: `void setEquilibriumPoint();`
-         * @remarks C++: `void setEquilibriumPoint();` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:62)
+         * @remarks C++: `void setEquilibriumPoint();` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:64)
          */
         setEquilibriumPoint(index: number, val: number): void;
         /** @remarks IDL: `void setEquilibriumPoint();`
-         * @remarks C++: `void setEquilibriumPoint();` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:62)
+         * @remarks C++: `void setEquilibriumPoint();` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:64)
          */
         setEquilibriumPoint(index: number): void;
         /** @remarks IDL: `void setEquilibriumPoint();`
-         * @remarks C++: `void setEquilibriumPoint();` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:62)
+         * @remarks C++: `void setEquilibriumPoint();` (bullet/src/BulletDynamics/ConstraintSolver/btGeneric6DofSpringConstraint.h:64)
          */
         setEquilibriumPoint(): void;
     }

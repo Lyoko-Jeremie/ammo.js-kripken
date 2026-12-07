@@ -59,6 +59,8 @@ public:
 	void enableSpring(int index, bool onOff);
 	void setStiffness(int index, btScalar stiffness);
 	void setDamping(int index, btScalar damping);
+    btScalar getStiffness(int index) const { return m_springStiffness[index]; }
+    btScalar getDamping(int index) const { return m_springDamping[index]; }
 	void setEquilibriumPoint(); // set the current constraint position/orientation as an equilibrium point for all DOF
 	void setEquilibriumPoint(int index);  // set the current constraint position/orientation as an equilibrium point for given DOF
 	void setEquilibriumPoint(int index, btScalar val);
