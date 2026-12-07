@@ -363,6 +363,7 @@ declare module Ammo {
         isCompound(): boolean;
         isInfinite(): boolean;
         getShapeType(): number;
+        getAabb(t: btTransform, aabbMin: btVector3, aabbMax: btVector3): void;
     }
     class btConvexShape extends btCollisionShape {
     }

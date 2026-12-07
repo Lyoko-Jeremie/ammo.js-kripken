@@ -329,6 +329,7 @@ interface btCollisionShape {
   [Const] boolean isCompound();
   [Const] boolean isInfinite();
   [Const] long getShapeType();
+  void getAabb([Const, Ref] btTransform t, [Ref] btVector3 aabbMin, [Ref] btVector3 aabbMax);
 };
 
 interface btConvexShape {
