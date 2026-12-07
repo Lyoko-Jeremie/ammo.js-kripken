@@ -30,7 +30,7 @@ from collections import Counter
 
 import clang.cindex as ci
 
-ROOT = r"p:\ammo.js-kripken"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDL_PATH = os.path.join(ROOT, "ammo.idl")
 OUT_JSON = os.path.join(ROOT, "docs", "ammo-docs.json")
 BULLET_DIRS = [
