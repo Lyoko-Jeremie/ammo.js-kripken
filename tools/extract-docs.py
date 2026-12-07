@@ -103,7 +103,10 @@ def parse_idl_members(text):
             line = re.sub(r"^\[[^\]]*\]\s*", "", line)
             am = re.match(r"attribute\s+.+?\s+(\w+)\s*;", line)
             if am:
-                members.append({"name": am.group(1), "argc": None, "kind": "attribute"})
+                members.append({
+                    "name": am.group(1), "argc": None,
+                    "kind": "attribute", "decl": line,
+                })
                 continue
             if line.startswith("const "):
                 continue
@@ -116,6 +119,7 @@ def parse_idl_members(text):
                     "name": member_name,
                     "argc": count_args(arg_text),
                     "kind": "method",
+                    "decl": line,
                 })
         interfaces[name] = {"name": name, "members": members}
     return interfaces
@@ -176,8 +180,36 @@ def find_class(cursor, name, path):
     return None
 
 
+def source_location(cursor):
+    loc = cursor.location
+    if loc is None or loc.file is None:
+        return ""
+    try:
+        rel = os.path.relpath(loc.file.name, ROOT)
+    except ValueError:
+        rel = loc.file.name
+    return f"{rel.replace(os.sep, '/')}:{loc.line}"
+
+
+def cpp_signature(cursor):
+    if cursor.kind == ci.CursorKind.FIELD_DECL:
+        return f"{cursor.type.spelling} {cursor.spelling};".strip()
+    args = ", ".join(arg.type.spelling for arg in cursor.get_arguments())
+    const = ""
+    try:
+        if cursor.is_const_method():
+            const = " const"
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        result = cursor.result_type.spelling
+    except Exception:  # noqa: BLE001
+        result = ""
+    return f"{result} {cursor.spelling}({args}){const};".strip()
+
+
 def class_members(cls):
-    """收集 public 成员及其 raw_comment（含 operator 与构造）。"""
+    """收集 public 成员及其 raw_comment / C++ 签名 / 位置（含 operator 与构造）。"""
     items = []
     for child in cls.get_children():
         kind = child.kind
@@ -200,6 +232,8 @@ def class_members(cls):
             "argc": argc,
             "raw": child.raw_comment or "",
             "kind": "field" if kind == ci.CursorKind.FIELD_DECL else "method",
+            "cpp": cpp_signature(child),
+            "header": source_location(child),
         })
     return items
 
@@ -249,8 +283,10 @@ def clean_comment(raw):
     return text.strip()
 
 
-def match_doc(items, member_name, argc):
-    """按 IDL 成员找 C++ 注释：精确名 → 别名 → 忽略大小写；优先参数个数一致。"""
+def match_member(items, member):
+    """按 IDL 成员找 C++ 成员：精确名 → 别名 → 忽略大小写；优先参数个数一致。"""
+    member_name = member["name"]
+    argc = member["argc"]
     names = [member_name] + ALIASES.get(member_name, [])
     candidates = []
     for nm in names:
@@ -259,14 +295,12 @@ def match_doc(items, member_name, argc):
         lowered = {nm.lower() for nm in names}
         candidates = [it for it in items if it["name"].lower() in lowered]
     if not candidates:
-        return ""
-    exact = [it for it in candidates if it["argc"] == argc and it["raw"].strip()]
+        return None
+    exact = [it for it in candidates if it["argc"] == argc]
     if exact:
-        return clean_comment(exact[0]["raw"])
-    nonempty = [it for it in candidates if it["raw"].strip()]
-    if nonempty:
-        return clean_comment(nonempty[0]["raw"])
-    return ""
+        documented = [it for it in exact if it["raw"].strip()]
+        return (documented or exact)[0]
+    return candidates[0]
 
 
 def class_doc(cls):
@@ -326,12 +360,24 @@ def main():
             depth += 1
         all_items = items + inherited_items
 
-        entry = {"doc": class_doc(cls), "members": {}}
+        entry = {
+            "doc": class_doc(cls),
+            "idl": f"interface {iface_name}",
+            "cpp": f"class {iface_name}",
+            "header": source_location(cls),
+            "members": {},
+        }
         for member in iface["members"]:
             total_members += 1
-            text = match_doc(all_items, member["name"], member["argc"])
+            item = match_member(all_items, member)
+            text = clean_comment(item["raw"]) if item else ""
+            entry["members"][member["name"]] = {
+                "doc": text,
+                "idl": member.get("decl", ""),
+                "cpp": item["cpp"] if item else "",
+                "header": item["header"] if item else "",
+            }
             if text:
-                entry["members"][member["name"]] = text
                 documented_members += 1
         if entry["doc"] or entry["members"]:
             docs[iface_name] = entry
@@ -344,8 +390,8 @@ def main():
             parent_entry = docs.get(parent)
             if not parent_entry:
                 continue
-            for name, text in parent_entry["members"].items():
-                docs[child]["members"].setdefault(name, text)
+            for name, value in parent_entry["members"].items():
+                docs[child]["members"].setdefault(name, dict(value))
         if not docs[child]["doc"] and parents:
             docs[child]["doc"] = docs.get(parents[0], {}).get("doc", "")
 

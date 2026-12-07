@@ -39,6 +39,21 @@ function setDoc(ts, node, text) {
  * 把 docs/ammo-docs.json 里的 JSDoc 注入到 webidl2ts 生成的 AST。
  * 只按「IDL 类名.成员名」匹配，未出现在 json 里的成员保持原样。
  */
+function renderDoc(entry) {
+  if (!entry) return '';
+  if (typeof entry === 'string') return entry; // 兼容旧版 docs json
+  const lines = [];
+  if (entry.doc) lines.push(entry.doc);
+  if (entry.idl) lines.push(`@remarks IDL: \`${entry.idl}\``);
+  if (entry.cpp) {
+    const where = entry.header ? ` (${entry.header})` : '';
+    lines.push(`@remarks C++: \`${entry.cpp}\`${where}`);
+  } else if (entry.header) {
+    lines.push(`@remarks C++: ${entry.header}`);
+  }
+  return lines.join('\n');
+}
+
 function injectDocs(tsModule, ast, docs) {
   const classes = (docs && docs.classes) || {};
   let count = 0;
@@ -50,18 +65,20 @@ function injectDocs(tsModule, ast, docs) {
     if (tsModule.isClassDeclaration(node) && node.name) {
       const entry = classes[node.name.text];
       if (entry) {
-        if (entry.doc) {
-          setDoc(tsModule, node, entry.doc);
+        const classDoc = renderDoc(entry);
+        if (classDoc) {
+          setDoc(tsModule, node, classDoc);
           count += 1;
         }
         for (const member of node.members) {
           if (!member.name) continue;
           const key = member.name.text;
-          const text = entry.members && Object.prototype.hasOwnProperty.call(entry.members, key)
+          const value = entry.members && Object.prototype.hasOwnProperty.call(entry.members, key)
             ? entry.members[key]
             : undefined;
-          if (text) {
-            setDoc(tsModule, member, text);
+          const memberDoc = renderDoc(value);
+          if (memberDoc) {
+            setDoc(tsModule, member, memberDoc);
             count += 1;
           }
         }

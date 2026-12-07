@@ -56,7 +56,17 @@ py -3 tools/extract-docs.py
 - 沿 C++ 基类向上查找继承成员，并按 IDL `implements` 复制父接口注释；
 - 过滤注释掉的旧代码（含 `;`/`{}` 的块）。
 
-没有 Doxygen 注释的成员（大量 getter/setter、车辆方法）保持无注释；需要时在 `ammo.idl` 写 `///`，由 IDL 注释通道补充。
+注入后的 JSDoc 同时带签名映射：
+
+```ts
+/**
+ * 原文注释（如果有）
+ * @remarks IDL: `void proceedToTransform([Const, Ref] btTransform newTrans);`
+ * @remarks C++: `void proceedToTransform(const btTransform &);` (bullet/src/BulletDynamics/Dynamics/btRigidBody.h:193)
+ */
+```
+
+即使 C++ 成员没有 Doxygen 注释，也会生成 `@remarks IDL` / `@remarks C++` 两行签名；33.7% 的覆盖率只影响第一段原文文本，不影响签名映射。需要补原文时在 `ammo.idl` 写 `///`。
 
 ## 与 DNA 构建的对应关系
 
