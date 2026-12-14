@@ -7,6 +7,7 @@
 | 文件 | 来源 | 说明 |
 | --- | --- | --- |
 | `ammo.d.ts` | 由 `ammo.idl` 生成 | 与 `EXPORTED_FUNCTIONS` / WebIDL 绑定一一对应，**不要手改** |
+| `ammo-runtime-extra.d.ts` | 手写片段 | Emscripten 运行时成员（`addFunction`/`removeFunction`/`wrapPointer`/`INTERNAL_TICK_CALLBACK_SIGNATURE`）的 `declare module Ammo` 片段，生成 `ammo.d.ts` 时由 `gen-ammo-dts.js` 追加到文件末尾；**不要单独引入** |
 | `ammo-dna-native.d.ts` | 手写 | `ammo_dna_api.cpp` 的 `extern "C"` API 声明 |
 | `AmmoDna.ts` | 手写 | DNA/BVH 的薄封装（writer/reader/bvh/buffer 生命周期） |
 | `gen-ammo-dts.js` | 工具 | 从 `../ammo.idl` 重新生成 `ammo.d.ts` |
@@ -29,6 +30,12 @@ node types/gen-ammo-dts.js
   所以 `gen-ammo-dts.js` 绕开 CLI，直接调用 `parseIDL` / `convertIDL` / `printEmscriptenModule`。
 
 生成后提交 `ammo.d.ts` 的 diff，这样 IDL 与类型定义始终同步、可审查。
+
+`gen-ammo-dts.js` 写出 `ammo.d.ts` 前会读取同目录的手写片段 `ammo-runtime-extra.d.ts`，
+并以 `declare module Ammo { ... }` 形式追加到文件末尾——这些 Emscripten 运行时成员
+（`addFunction` / `removeFunction` / `wrapPointer` / `INTERNAL_TICK_CALLBACK_SIGNATURE`）
+不在 `ammo.idl` 里，需要与 `declare function Ammo` 同文件合并进 `typeof Ammo`。
+修改片段后重新执行生成命令即可，不要把片段直接抄进 `ammo.d.ts`。
 
 ## 校验
 

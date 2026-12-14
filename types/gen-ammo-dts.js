@@ -22,6 +22,10 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'ammo.idl');
 const OUT = path.join(__dirname, 'ammo.d.ts');
 const DOCS = path.join(ROOT, 'docs', 'ammo-docs.json');
+// 手写片段：Emscripten 运行时成员（addFunction / removeFunction / wrapPointer /
+// INTERNAL_TICK_CALLBACK_SIGNATURE）。这些不在 ammo.idl 里，生成后追加到 ammo.d.ts 末尾，
+// 使其与 declare function Ammo 处于同一文件作用域并合并进 typeof Ammo。
+const EXTRA = path.join(__dirname, 'ammo-runtime-extra.d.ts');
 
 function setDoc(ts, node, text) {
   const lines = String(text).split(/\r?\n/);
@@ -108,7 +112,17 @@ async function main() {
   } else {
     console.warn(`docs file not found: ${DOCS}`);
   }
-  const text = printEmscriptenModule('Ammo', ast, true);
+  let text = printEmscriptenModule('Ammo', ast, true);
+  if (fs.existsSync(EXTRA)) {
+    const extra = fs.readFileSync(EXTRA, 'utf8').replace(/\r\n/g, '\n').trimEnd();
+    if (extra) {
+      text = `${text.replace(/\r\n/g, '\n').trimEnd()}\n\n`
+        + `/* ===== Emscripten 运行时手写片段（types/ammo-runtime-extra.d.ts），由 gen-ammo-dts.js 追加 ===== */\n`
+        + `${extra}\n`;
+    }
+  } else {
+    console.warn(`runtime extra fragment not found: ${EXTRA}`);
+  }
   fs.writeFileSync(OUT, text);
   console.log(`written ${text.length} bytes -> ${OUT}`);
 }
