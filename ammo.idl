@@ -869,6 +869,8 @@ interface btTypedConstraint {
   void setUserConstraintId(long uid);
   [Const] boolean isEnabled();
   void setEnabled(boolean enabled);
+  void setOneWayMode(long mode);
+  [Const] long getOneWayMode();
 };
 
 enum btConstraintParams {

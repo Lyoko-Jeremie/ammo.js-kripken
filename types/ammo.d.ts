@@ -2523,62 +2523,73 @@ declare module Ammo {
         /** enableFeedback will allow to read the applied linear and angular impulse
          * use getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information
          * @remarks IDL: `void enableFeedback(boolean needsFeedback);`
-         * @remarks C++: `void enableFeedback(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:301)
+         * @remarks C++: `void enableFeedback(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322)
          */
         enableFeedback(needsFeedback: boolean): void;
         /** @remarks IDL: `float getBreakingImpulseThreshold();`
-         * @remarks C++: `btScalar getBreakingImpulseThreshold() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:200)
+         * @remarks C++: `btScalar getBreakingImpulseThreshold() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221)
          */
         getBreakingImpulseThreshold(): number;
         /** @remarks IDL: `void setBreakingImpulseThreshold([Const] float threshold);`
-         * @remarks C++: `void setBreakingImpulseThreshold(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:205)
+         * @remarks C++: `void setBreakingImpulseThreshold(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226)
          */
         setBreakingImpulseThreshold(threshold: number): void;
         /** return the local value of parameter
          * @remarks IDL: `float getParam(long num, long axis);`
-         * @remarks C++: `btScalar getParam(int, int) const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:333)
+         * @remarks C++: `btScalar getParam(int, int) const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354)
          */
         getParam(num: number, axis: number): number;
         /** override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).
          * If no axis is provided, it uses the default axis for this constraint.
          * @remarks IDL: `void setParam(long num, float value, long axis);`
-         * @remarks C++: `void setParam(int, btScalar, int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:330)
+         * @remarks C++: `void setParam(int, btScalar, int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351)
          */
         setParam(num: number, value: number, axis: number): void;
         /** @remarks IDL: `long getConstraintType();`
-         * @remarks C++: `btTypedConstraintType getConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:314)
+         * @remarks C++: `btTypedConstraintType getConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335)
          */
         getConstraintType(): number;
         /** getAppliedImpulse is an estimated total applied impulse.
          * This feedback could be used to determine breaking constraints or playing sounds.
          * @remarks IDL: `float getAppliedImpulse();`
-         * @remarks C++: `btScalar getAppliedImpulse() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:308)
+         * @remarks C++: `btScalar getAppliedImpulse() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329)
          */
         getAppliedImpulse(): number;
         /** @remarks IDL: `long getUserConstraintType();`
-         * @remarks C++: `int getUserConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:243)
+         * @remarks C++: `int getUserConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264)
          */
         getUserConstraintType(): number;
         /** @remarks IDL: `void setUserConstraintType(long userConstraintType);`
-         * @remarks C++: `void setUserConstraintType(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:248)
+         * @remarks C++: `void setUserConstraintType(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269)
          */
         setUserConstraintType(userConstraintType: number): void;
         /** @remarks IDL: `long getUserConstraintId();`
-         * @remarks C++: `int getUserConstraintId() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:258)
+         * @remarks C++: `int getUserConstraintId() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279)
          */
         getUserConstraintId(): number;
         /** @remarks IDL: `void setUserConstraintId(long uid);`
-         * @remarks C++: `void setUserConstraintId(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:253)
+         * @remarks C++: `void setUserConstraintId(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274)
          */
         setUserConstraintId(uid: number): void;
         /** @remarks IDL: `boolean isEnabled();`
-         * @remarks C++: `bool isEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:210)
+         * @remarks C++: `bool isEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231)
          */
         isEnabled(): boolean;
         /** @remarks IDL: `void setEnabled(boolean enabled);`
-         * @remarks C++: `void setEnabled(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:215)
+         * @remarks C++: `void setEnabled(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236)
          */
         setEnabled(enabled: boolean): void;
+        /** 设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）
+         * mode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）
+         * @remarks IDL: `void setOneWayMode(long mode);`
+         * @remarks C++: `void setOneWayMode(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168)
+         */
+        setOneWayMode(mode: number): void;
+        /** 获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）
+         * @remarks IDL: `long getOneWayMode();`
+         * @remarks C++: `int getOneWayMode() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179)
+         */
+        getOneWayMode(): number;
     }
     type btConstraintParams = "BT_CONSTRAINT_ERP" | "BT_CONSTRAINT_STOP_ERP" | "BT_CONSTRAINT_CFM" | "BT_CONSTRAINT_STOP_CFM";
     /** point to point constraint between two rigidbodies each with a pivotpoint that descibes the 'ballsocket' location in local space

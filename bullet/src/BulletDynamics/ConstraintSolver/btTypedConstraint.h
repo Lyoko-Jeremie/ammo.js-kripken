@@ -87,6 +87,9 @@ ATTRIBUTE_ALIGNED16(class) btTypedConstraint : public btTypedObject
 	bool		m_isEnabled;
 	bool		m_needsFeedback;
 	int			m_overrideNumSolverIterations;
+	// 单向约束模式（仅对 btPoint2PointConstraint 生效）：
+	// 0 = 双向（默认，保持原有行为）；1 = A→B（仅约束/驱动 B，A 不受反力）；2 = B→A（仅约束/驱动 A，B 不受反力）
+	int			m_oneWayMode;
 
 
 	btTypedConstraint&	operator=(btTypedConstraint&	other)
@@ -158,6 +161,24 @@ public:
 	int	getOverrideNumSolverIterations() const
 	{
 		return m_overrideNumSolverIterations;
+	}
+
+	///设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）
+	///mode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）
+	void setOneWayMode(int mode)
+	{
+		if (getConstraintType() != POINT2POINT_CONSTRAINT_TYPE)
+		{
+			m_oneWayMode = 0;
+			return;
+		}
+		m_oneWayMode = (mode == 1 || mode == 2) ? mode : 0;
+	}
+
+	///获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）
+	int getOneWayMode() const
+	{
+		return m_oneWayMode;
 	}
 
 	///override the number of constraint solver iterations used to solve this constraint

@@ -186,6 +186,8 @@ async function testAmmo(label, factory) {
       new a.btVector3(0, 1, 0),
       new a.btVector3(0, -1, 0),
     );
+    p2p.setOneWayMode(1);
+    check('constraint: 序列化前单向模式为 1', p2p.getOneWayMode() === 1, `got ${p2p.getOneWayMode()}`);
     world.addConstraint(p2p, true);
 
     const bytes = writeWith(a, (w) => a._ammo_dna_writer_write_scene(w, world.ptr, 1));
@@ -201,6 +203,7 @@ async function testAmmo(label, factory) {
       const pB = c.getPivotInB();
       check('constraint: pivotInA 还原', Math.abs(pA.y() - 1) < 1e-5, `y=${pA.y()}`);
       check('constraint: pivotInB 还原', Math.abs(pB.y() + 1) < 1e-5, `y=${pB.y()}`);
+      check('constraint: 反序列化后单向模式默认 0（DNA 不持久化）', c.getOneWayMode() === 0, `got ${c.getOneWayMode()}`);
 
       // 用法 1：不传 world，读回后手动加进另一个 world
       const world2 = createWorld(a);

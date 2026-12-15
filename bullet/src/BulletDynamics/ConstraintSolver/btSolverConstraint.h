@@ -62,6 +62,8 @@ ATTRIBUTE_ALIGNED16 (struct)	btSolverConstraint
     int			m_frictionIndex;
 	int m_solverBodyIdA;
 	int m_solverBodyIdB;
+	// 单向约束模式：0 = 双向，1 = A→B（屏蔽 A 的惯量与冲量），2 = B→A（屏蔽 B 的惯量与冲量）
+	int m_oneWayMode;
 
     
 	enum		btSolverConstraintType
@@ -75,6 +77,5 @@ typedef btAlignedObjectArray<btSolverConstraint>	btConstraintArray;
 
 
 #endif //BT_SOLVER_CONSTRAINT_H
-
 
 
