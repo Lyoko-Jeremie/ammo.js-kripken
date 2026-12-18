@@ -2,12 +2,12 @@
   "generator": "libclang raw_comment",
   "libclang": "C:\\Program Files\\LLVM\\bin\\libclang.dll",
   "coverage": {
-    "interfaces": 136,
-    "classes_with_docs": 106,
+    "interfaces": 137,
+    "classes_with_docs": 107,
     "classes_skipped": 21,
-    "members_total": 713,
+    "members_total": 717,
     "members_documented": 239,
-    "member_percent": 33.52
+    "member_percent": 33.33
   },
   "skipped": [
     "ConcreteContactResultCallback",
@@ -1423,6 +1423,62 @@
           "idl": "attribute btVector3 m_hitPointWorld;",
           "cpp": "btVector3 m_hitPointWorld;",
           "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:387"
+        },
+        "hasHit": {
+          "doc": "",
+          "idl": "boolean hasHit();",
+          "cpp": "bool hasHit() const;",
+          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:357"
+        },
+        "m_collisionFilterGroup": {
+          "doc": "",
+          "idl": "attribute short m_collisionFilterGroup;",
+          "cpp": "short m_collisionFilterGroup;",
+          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:343"
+        },
+        "m_collisionFilterMask": {
+          "doc": "",
+          "idl": "attribute short m_collisionFilterMask;",
+          "cpp": "short m_collisionFilterMask;",
+          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:344"
+        },
+        "m_closestHitFraction": {
+          "doc": "",
+          "idl": "attribute float m_closestHitFraction;",
+          "cpp": "btScalar m_closestHitFraction;",
+          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:342"
+        }
+      }
+    },
+    "btLiftClosestNotMeConvexResultCallback": {
+      "doc": "RayResultCallback is used to report new raycast results",
+      "idl": "interface btLiftClosestNotMeConvexResultCallback",
+      "cpp": "class btLiftClosestNotMeConvexResultCallback",
+      "header": "ammo_ccd_callback.h:18",
+      "members": {
+        "m_hitCollisionObject": {
+          "doc": "",
+          "idl": "attribute btCollisionObject m_hitCollisionObject;",
+          "cpp": "const btCollisionObject * m_hitCollisionObject;",
+          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:388"
+        },
+        "m_hitNormalWorld": {
+          "doc": "",
+          "idl": "attribute btVector3 m_hitNormalWorld;",
+          "cpp": "btVector3 m_hitNormalWorld;",
+          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:386"
+        },
+        "m_hitPointWorld": {
+          "doc": "",
+          "idl": "attribute btVector3 m_hitPointWorld;",
+          "cpp": "btVector3 m_hitPointWorld;",
+          "header": "bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:387"
+        },
+        "m_allowedPenetration": {
+          "doc": "",
+          "idl": "attribute float m_allowedPenetration;",
+          "cpp": "btScalar m_allowedPenetration;",
+          "header": "ammo_ccd_callback.h:67"
         },
         "hasHit": {
           "doc": "",

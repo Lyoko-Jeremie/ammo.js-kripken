@@ -37,6 +37,10 @@ BULLET_DIRS = [
     os.path.join(ROOT, "bullet", "src"),
     os.path.join(ROOT, "bullet", "Extras"),
 ]
+# 不在 Bullet 源码树内、由 Ammo 自定义构建额外导出的头文件。
+EXTRA_HEADER_FILES = [
+    os.path.join(ROOT, "ammo_ccd_callback.h"),
+]
 LIBCLANG = r"C:\Program Files\LLVM\bin\libclang.dll"
 ci.Config.set_library_file(LIBCLANG)
 
@@ -149,6 +153,17 @@ def build_class_index():
                     name = m.group(1)
                     if name not in index:
                         index[name] = path
+    for path in EXTRA_HEADER_FILES:
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding="utf-8", errors="ignore") as fh:
+                source = fh.read()
+        except OSError:
+            continue
+        for m in CLASS_RE.finditer(source):
+            name = m.group(1)
+            index.setdefault(name, path)
     return index
 
 

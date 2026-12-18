@@ -322,6 +322,17 @@ interface ClosestConvexResultCallback {
 };
 ClosestConvexResultCallback implements ConvexResultCallback;
 
+interface btLiftClosestNotMeConvexResultCallback {
+  void btLiftClosestNotMeConvexResultCallback([Const] btCollisionObject me,
+      [Const, Ref] btVector3 convexFromWorld, [Const, Ref] btVector3 convexToWorld,
+      btDispatcher dispatcher);
+  [Const] attribute btCollisionObject m_hitCollisionObject;
+  [Value] attribute btVector3 m_hitNormalWorld;
+  [Value] attribute btVector3 m_hitPointWorld;
+  attribute float m_allowedPenetration;
+};
+btLiftClosestNotMeConvexResultCallback implements ConvexResultCallback;
+
 interface btCollisionShape {
   void setLocalScaling([Const, Ref] btVector3 scaling);
   [Const, Ref] btVector3 getLocalScaling();

@@ -1002,6 +1002,37 @@ declare module Ammo {
          */
         m_hitPointWorld: btVector3;
     }
+    /** RayResultCallback is used to report new raycast results
+     * @remarks IDL: `interface btLiftClosestNotMeConvexResultCallback`
+     * @remarks C++: `class btLiftClosestNotMeConvexResultCallback` (ammo_ccd_callback.h:18)
+     */
+    class btLiftClosestNotMeConvexResultCallback extends ConvexResultCallback {
+        constructor(me: btCollisionObject, convexFromWorld: btVector3, convexToWorld: btVector3, dispatcher: btDispatcher);
+        get_m_hitCollisionObject(): btCollisionObject;
+        set_m_hitCollisionObject(m_hitCollisionObject: btCollisionObject): void;
+        /** @remarks IDL: `attribute btCollisionObject m_hitCollisionObject;`
+         * @remarks C++: `const btCollisionObject * m_hitCollisionObject;` (bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:388)
+         */
+        m_hitCollisionObject: btCollisionObject;
+        get_m_hitNormalWorld(): btVector3;
+        set_m_hitNormalWorld(m_hitNormalWorld: btVector3): void;
+        /** @remarks IDL: `attribute btVector3 m_hitNormalWorld;`
+         * @remarks C++: `btVector3 m_hitNormalWorld;` (bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:386)
+         */
+        m_hitNormalWorld: btVector3;
+        get_m_hitPointWorld(): btVector3;
+        set_m_hitPointWorld(m_hitPointWorld: btVector3): void;
+        /** @remarks IDL: `attribute btVector3 m_hitPointWorld;`
+         * @remarks C++: `btVector3 m_hitPointWorld;` (bullet/src/BulletCollision/CollisionDispatch/btCollisionWorld.h:387)
+         */
+        m_hitPointWorld: btVector3;
+        get_m_allowedPenetration(): number;
+        set_m_allowedPenetration(m_allowedPenetration: number): void;
+        /** @remarks IDL: `attribute float m_allowedPenetration;`
+         * @remarks C++: `btScalar m_allowedPenetration;` (ammo_ccd_callback.h:67)
+         */
+        m_allowedPenetration: number;
+    }
     /** The btCollisionShape class provides an interface for collision shapes that can be shared among btCollisionObjects.
      * @remarks IDL: `interface btCollisionShape`
      * @remarks C++: `class btCollisionShape` (bullet/src/BulletCollision/CollisionShapes/btCollisionShape.h:27)
