@@ -39,6 +39,9 @@ protected:
 	btScalar m_lengthCfm;
 	btScalar m_coneErpFactor;
 	btScalar m_coneCfm;
+	// 摆动阻尼（1/s）与归中刚度（1/s^2，每个启用的球面圆锥侧各贡献一份）。
+	btScalar m_swingDamping;
+	btScalar m_swingCentering;
 
 	// 最近一次 getInfo2 计算的姿态角/距离，仅供调试与测试读取（mutable，不参与求解）。
 	mutable btScalar m_lastAngleA;
@@ -46,6 +49,13 @@ protected:
 	mutable btScalar m_lastDistance;
 
 	void fillConeRow(btConstraintInfo2* info, int row, bool sideIsA, btScalar& outAngle) const;
+	// 写入 3 行软阻尼：2 行球心线切向相对速度阻尼（锥内有效）+ 1 行绕杆轴相对自旋阻尼（全局有效）。
+	void fillSwingRows(btConstraintInfo2* info, int firstRow, const btTransform& tA, const btTransform& tB,
+					   const btVector3& rA, const btVector3& rB, const btVector3& u, btScalar d) const;
+	// 写入某侧球面圆锥的软归中行（J·v = +d(theta)/dt；隐式弹簧-阻尼，目标角度 0）。
+	// 同时作用于球心线方向与刚体姿态相对圆锥轴的偏转，避免双边只拉线方向导致吊物绕圈/打转。
+	void fillSoftConeRow(btConstraintInfo2* info, int row, bool sideIsA, const btTransform& tA, const btTransform& tB,
+						 const btVector3& rA, const btVector3& rB, const btVector3& u, btScalar d) const;
 
 public:
 	BT_DECLARE_ALIGNED_ALLOCATOR();
@@ -84,6 +94,12 @@ public:
 	btScalar getConeErpFactor() const { return m_coneErpFactor; }
 	void setConeCfm(btScalar cfm) { m_coneCfm = cfm; }
 	btScalar getConeCfm() const { return m_coneCfm; }
+
+	// 默认值：摆动阻尼 16.0 (1/s)、每侧归中刚度 64.0 (1/s^2)；传 <=0 关闭对应项。
+	void setSwingDamping(btScalar damping);
+	btScalar getSwingDamping() const { return m_swingDamping; }
+	void setSwingCentering(btScalar centering);
+	btScalar getSwingCentering() const { return m_swingCentering; }
 
 	btScalar getCurrentAngleA() const { return m_lastAngleA; }
 	btScalar getCurrentAngleB() const { return m_lastAngleB; }

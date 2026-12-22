@@ -5,9 +5,9 @@
     "interfaces": 138,
     "classes_with_docs": 108,
     "classes_skipped": 21,
-    "members_total": 742,
-    "members_documented": 240,
-    "member_percent": 32.35
+    "members_total": 746,
+    "members_documented": 241,
+    "member_percent": 32.31
   },
   "skipped": [
     "ConcreteContactResultCallback",
@@ -6740,151 +6740,175 @@
           "doc": "设置/读取某侧圆锥限位。enabled=false 关闭；halfAngle >= pi（或非有限）时视为退化为球并关闭该侧限位；\naxisLocal 会在归一化前校验长度，非法时使用默认值 (0,-1,0)（或保留旧轴）并关闭该侧限位。",
           "idl": "void setConeLimitA(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);",
           "cpp": "void setConeLimitA(bool, const btVector3 &, btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:63"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:70"
         },
         "setConeLimitB": {
           "doc": "",
           "idl": "void setConeLimitB(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);",
           "cpp": "void setConeLimitB(bool, const btVector3 &, btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:64"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:71"
         },
         "getConeLimitAEnabled": {
           "doc": "",
           "idl": "boolean getConeLimitAEnabled();",
           "cpp": "bool getConeLimitAEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:65"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:72"
         },
         "getConeLimitBEnabled": {
           "doc": "",
           "idl": "boolean getConeLimitBEnabled();",
           "cpp": "bool getConeLimitBEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:66"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:73"
         },
         "getConeAxisA": {
           "doc": "",
           "idl": "btVector3 getConeAxisA();",
           "cpp": "const btVector3 & getConeAxisA() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:67"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:74"
         },
         "getConeAxisB": {
           "doc": "",
           "idl": "btVector3 getConeAxisB();",
           "cpp": "const btVector3 & getConeAxisB() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:68"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:75"
         },
         "getConeHalfAngleA": {
           "doc": "",
           "idl": "float getConeHalfAngleA();",
           "cpp": "btScalar getConeHalfAngleA() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:69"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:76"
         },
         "getConeHalfAngleB": {
           "doc": "",
           "idl": "float getConeHalfAngleB();",
           "cpp": "btScalar getConeHalfAngleB() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:70"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:77"
         },
         "getLength": {
           "doc": "",
           "idl": "float getLength();",
           "cpp": "btScalar getLength() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:72"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:79"
         },
         "setLength": {
           "doc": "",
           "idl": "void setLength(float length);",
           "cpp": "void setLength(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:73"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:80"
         },
         "getPivotInA": {
           "doc": "",
           "idl": "btVector3 getPivotInA();",
           "cpp": "const btVector3 & getPivotInA() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:74"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:81"
         },
         "getPivotInB": {
           "doc": "",
           "idl": "btVector3 getPivotInB();",
           "cpp": "const btVector3 & getPivotInB() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:75"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:82"
         },
         "setPivotInA": {
           "doc": "",
           "idl": "void setPivotInA([Const, Ref] btVector3 pivot);",
           "cpp": "void setPivotInA(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:76"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:83"
         },
         "setPivotInB": {
           "doc": "",
           "idl": "void setPivotInB([Const, Ref] btVector3 pivot);",
           "cpp": "void setPivotInB(const btVector3 &);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:77"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:84"
         },
         "setLengthErpFactor": {
           "doc": "",
           "idl": "void setLengthErpFactor(float factor);",
           "cpp": "void setLengthErpFactor(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:79"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:86"
         },
         "getLengthErpFactor": {
           "doc": "",
           "idl": "float getLengthErpFactor();",
           "cpp": "btScalar getLengthErpFactor() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:80"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:87"
         },
         "setLengthCfm": {
           "doc": "",
           "idl": "void setLengthCfm(float cfm);",
           "cpp": "void setLengthCfm(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:81"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:88"
         },
         "getLengthCfm": {
           "doc": "",
           "idl": "float getLengthCfm();",
           "cpp": "btScalar getLengthCfm() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:82"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:89"
         },
         "setConeErpFactor": {
           "doc": "",
           "idl": "void setConeErpFactor(float factor);",
           "cpp": "void setConeErpFactor(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:83"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:90"
         },
         "getConeErpFactor": {
           "doc": "",
           "idl": "float getConeErpFactor();",
           "cpp": "btScalar getConeErpFactor() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:84"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:91"
         },
         "setConeCfm": {
           "doc": "",
           "idl": "void setConeCfm(float cfm);",
           "cpp": "void setConeCfm(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:85"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:92"
         },
         "getConeCfm": {
           "doc": "",
           "idl": "float getConeCfm();",
           "cpp": "btScalar getConeCfm() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:86"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:93"
+        },
+        "setSwingDamping": {
+          "doc": "默认值：摆动阻尼 3.0 (1/s)、每侧归中刚度 2.0 (1/s^2)；传 <=0 关闭对应项。",
+          "idl": "void setSwingDamping(float damping);",
+          "cpp": "void setSwingDamping(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:96"
+        },
+        "getSwingDamping": {
+          "doc": "",
+          "idl": "float getSwingDamping();",
+          "cpp": "btScalar getSwingDamping() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:97"
+        },
+        "setSwingCentering": {
+          "doc": "",
+          "idl": "void setSwingCentering(float centering);",
+          "cpp": "void setSwingCentering(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:98"
+        },
+        "getSwingCentering": {
+          "doc": "",
+          "idl": "float getSwingCentering();",
+          "cpp": "btScalar getSwingCentering() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:99"
         },
         "getCurrentAngleA": {
           "doc": "",
           "idl": "float getCurrentAngleA();",
           "cpp": "btScalar getCurrentAngleA() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:88"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:101"
         },
         "getCurrentAngleB": {
           "doc": "",
           "idl": "float getCurrentAngleB();",
           "cpp": "btScalar getCurrentAngleB() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:89"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:102"
         },
         "getCurrentDistance": {
           "doc": "",
           "idl": "float getCurrentDistance();",
           "cpp": "btScalar getCurrentDistance() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:90"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:103"
         },
         "enableFeedback": {
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",

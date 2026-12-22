@@ -2835,103 +2835,120 @@ declare module Ammo {
         /** 设置/读取某侧圆锥限位。enabled=false 关闭；halfAngle >= pi（或非有限）时视为退化为球并关闭该侧限位；
          * axisLocal 会在归一化前校验长度，非法时使用默认值 (0,-1,0)（或保留旧轴）并关闭该侧限位。
          * @remarks IDL: `void setConeLimitA(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);`
-         * @remarks C++: `void setConeLimitA(bool, const btVector3 &, btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:63)
+         * @remarks C++: `void setConeLimitA(bool, const btVector3 &, btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:70)
          */
         setConeLimitA(enabled: boolean, axisLocal: btVector3, halfAngle: number): void;
         /** @remarks IDL: `void setConeLimitB(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);`
-         * @remarks C++: `void setConeLimitB(bool, const btVector3 &, btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:64)
+         * @remarks C++: `void setConeLimitB(bool, const btVector3 &, btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:71)
          */
         setConeLimitB(enabled: boolean, axisLocal: btVector3, halfAngle: number): void;
         /** @remarks IDL: `boolean getConeLimitAEnabled();`
-         * @remarks C++: `bool getConeLimitAEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:65)
+         * @remarks C++: `bool getConeLimitAEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:72)
          */
         getConeLimitAEnabled(): boolean;
         /** @remarks IDL: `boolean getConeLimitBEnabled();`
-         * @remarks C++: `bool getConeLimitBEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:66)
+         * @remarks C++: `bool getConeLimitBEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:73)
          */
         getConeLimitBEnabled(): boolean;
         /** @remarks IDL: `btVector3 getConeAxisA();`
-         * @remarks C++: `const btVector3 & getConeAxisA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:67)
+         * @remarks C++: `const btVector3 & getConeAxisA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:74)
          */
         getConeAxisA(): btVector3;
         /** @remarks IDL: `btVector3 getConeAxisB();`
-         * @remarks C++: `const btVector3 & getConeAxisB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:68)
+         * @remarks C++: `const btVector3 & getConeAxisB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:75)
          */
         getConeAxisB(): btVector3;
         /** @remarks IDL: `float getConeHalfAngleA();`
-         * @remarks C++: `btScalar getConeHalfAngleA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:69)
+         * @remarks C++: `btScalar getConeHalfAngleA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:76)
          */
         getConeHalfAngleA(): number;
         /** @remarks IDL: `float getConeHalfAngleB();`
-         * @remarks C++: `btScalar getConeHalfAngleB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:70)
+         * @remarks C++: `btScalar getConeHalfAngleB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:77)
          */
         getConeHalfAngleB(): number;
         /** @remarks IDL: `float getLength();`
-         * @remarks C++: `btScalar getLength() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:72)
+         * @remarks C++: `btScalar getLength() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:79)
          */
         getLength(): number;
         /** @remarks IDL: `void setLength(float length);`
-         * @remarks C++: `void setLength(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:73)
+         * @remarks C++: `void setLength(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:80)
          */
         setLength(length: number): void;
         /** @remarks IDL: `btVector3 getPivotInA();`
-         * @remarks C++: `const btVector3 & getPivotInA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:74)
+         * @remarks C++: `const btVector3 & getPivotInA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:81)
          */
         getPivotInA(): btVector3;
         /** @remarks IDL: `btVector3 getPivotInB();`
-         * @remarks C++: `const btVector3 & getPivotInB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:75)
+         * @remarks C++: `const btVector3 & getPivotInB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:82)
          */
         getPivotInB(): btVector3;
         /** @remarks IDL: `void setPivotInA([Const, Ref] btVector3 pivot);`
-         * @remarks C++: `void setPivotInA(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:76)
+         * @remarks C++: `void setPivotInA(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:83)
          */
         setPivotInA(pivot: btVector3): void;
         /** @remarks IDL: `void setPivotInB([Const, Ref] btVector3 pivot);`
-         * @remarks C++: `void setPivotInB(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:77)
+         * @remarks C++: `void setPivotInB(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:84)
          */
         setPivotInB(pivot: btVector3): void;
         /** @remarks IDL: `void setLengthErpFactor(float factor);`
-         * @remarks C++: `void setLengthErpFactor(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:79)
+         * @remarks C++: `void setLengthErpFactor(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:86)
          */
         setLengthErpFactor(factor: number): void;
         /** @remarks IDL: `float getLengthErpFactor();`
-         * @remarks C++: `btScalar getLengthErpFactor() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:80)
+         * @remarks C++: `btScalar getLengthErpFactor() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:87)
          */
         getLengthErpFactor(): number;
         /** @remarks IDL: `void setLengthCfm(float cfm);`
-         * @remarks C++: `void setLengthCfm(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:81)
+         * @remarks C++: `void setLengthCfm(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:88)
          */
         setLengthCfm(cfm: number): void;
         /** @remarks IDL: `float getLengthCfm();`
-         * @remarks C++: `btScalar getLengthCfm() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:82)
+         * @remarks C++: `btScalar getLengthCfm() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:89)
          */
         getLengthCfm(): number;
         /** @remarks IDL: `void setConeErpFactor(float factor);`
-         * @remarks C++: `void setConeErpFactor(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:83)
+         * @remarks C++: `void setConeErpFactor(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:90)
          */
         setConeErpFactor(factor: number): void;
         /** @remarks IDL: `float getConeErpFactor();`
-         * @remarks C++: `btScalar getConeErpFactor() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:84)
+         * @remarks C++: `btScalar getConeErpFactor() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:91)
          */
         getConeErpFactor(): number;
         /** @remarks IDL: `void setConeCfm(float cfm);`
-         * @remarks C++: `void setConeCfm(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:85)
+         * @remarks C++: `void setConeCfm(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:92)
          */
         setConeCfm(cfm: number): void;
         /** @remarks IDL: `float getConeCfm();`
-         * @remarks C++: `btScalar getConeCfm() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:86)
+         * @remarks C++: `btScalar getConeCfm() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:93)
          */
         getConeCfm(): number;
+        /** 默认值：摆动阻尼 3.0 (1/s)、每侧归中刚度 2.0 (1/s^2)；传 <=0 关闭对应项。
+         * @remarks IDL: `void setSwingDamping(float damping);`
+         * @remarks C++: `void setSwingDamping(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:96)
+         */
+        setSwingDamping(damping: number): void;
+        /** @remarks IDL: `float getSwingDamping();`
+         * @remarks C++: `btScalar getSwingDamping() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:97)
+         */
+        getSwingDamping(): number;
+        /** @remarks IDL: `void setSwingCentering(float centering);`
+         * @remarks C++: `void setSwingCentering(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:98)
+         */
+        setSwingCentering(centering: number): void;
+        /** @remarks IDL: `float getSwingCentering();`
+         * @remarks C++: `btScalar getSwingCentering() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:99)
+         */
+        getSwingCentering(): number;
         /** @remarks IDL: `float getCurrentAngleA();`
-         * @remarks C++: `btScalar getCurrentAngleA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:88)
+         * @remarks C++: `btScalar getCurrentAngleA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:101)
          */
         getCurrentAngleA(): number;
         /** @remarks IDL: `float getCurrentAngleB();`
-         * @remarks C++: `btScalar getCurrentAngleB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:89)
+         * @remarks C++: `btScalar getCurrentAngleB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:102)
          */
         getCurrentAngleB(): number;
         /** @remarks IDL: `float getCurrentDistance();`
-         * @remarks C++: `btScalar getCurrentDistance() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:90)
+         * @remarks C++: `btScalar getCurrentDistance() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:103)
          */
         getCurrentDistance(): number;
     }

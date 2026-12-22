@@ -974,6 +974,10 @@ interface btSphericalConeRodConstraint {
   [Const] float getConeErpFactor();
   void setConeCfm(float cfm);
   [Const] float getConeCfm();
+  void setSwingDamping(float damping);
+  [Const] float getSwingDamping();
+  void setSwingCentering(float centering);
+  [Const] float getSwingCentering();
   [Const] float getCurrentAngleA();
   [Const] float getCurrentAngleB();
   [Const] float getCurrentDistance();
