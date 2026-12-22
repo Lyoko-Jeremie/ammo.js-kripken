@@ -1,0 +1,101 @@
+/*
+ * btSphericalConeRodConstraint —— 吊运“球面圆锥 + 定长长杆”约束。
+ *
+ * 模型（见 PhantasyIsland docs/lift-hook/22、23）：
+ *  - 两个球铰分别位于两刚体的局部点 pivotInA / pivotInB（世界点 pA = tA * pivotInA，pB = tB * pivotInB）。
+ *  - 两球心之间是一根无质量定长刚性杆：约束 |pB - pA| == length（双边等式，1 行）。
+ *  - 每侧可选一个硬圆锥角限位：该侧球心指向另一侧球心的方向与该侧刚体局部轴 axis 的夹角 <= halfAngle。
+ *    A 侧用 uA = (pB - pA)/d；B 侧用 uB = (pA - pB)/d = -uA。半角 (0, pi]；>= pi（退化为球）时关闭该侧限位。
+ *    角限位是单边不等式（越界才产生冲量，锥内无力矩），无扭转/自旋限位。
+ *  - 距离行是双边行；角度行是单边行（lowerLimit=0, upperLimit=+INF；锥内时 Jacobian/RHS 置 0）。
+ *    行布局：行 0 = 距离等式；若 A 锥启用则下一行为 A 锥；若 B 锥启用则下一行为 B 锥。
+ *  - 与 btTypedConstraint::setOneWayMode 配合：类型 SPHERICAL_CONE_ROD_CONSTRAINT_TYPE 已加入白名单，
+ *    求解器对所有约束行通用处理 m_oneWayMode（aToB=1 屏蔽 A 端惯量/反力）。
+ *  - 注意：getInfo2 的符号按 btPoint2PointConstraint / btConeTwistConstraint 的约定推导：
+ *    行 0 取 J·v = u·(vA_point - vB_point) = -d(d)/dt，RHS = fps*erp*(d - length)；
+ *    角度行取 J·v = -d(theta)/dt，RHS = fps*erp*(theta - halfAngle)（theta 越界时为正，推动 theta 减小）。
+ */
+#ifndef BT_SPHERICAL_CONE_ROD_CONSTRAINT_H
+#define BT_SPHERICAL_CONE_ROD_CONSTRAINT_H
+
+#include "btTypedConstraint.h"
+
+ATTRIBUTE_ALIGNED16(class) btSphericalConeRodConstraint : public btTypedConstraint
+{
+protected:
+	btVector3 m_pivotInA;
+	btVector3 m_pivotInB;
+	btScalar m_length;
+
+	bool m_coneAEnabled;
+	bool m_coneBEnabled;
+	btVector3 m_axisA;      // 归一化本地轴（body A 坐标系）
+	btVector3 m_axisB;      // 归一化本地轴（body B 坐标系）
+	btScalar m_halfAngleA;  // 弧度，(0, pi]
+	btScalar m_halfAngleB;
+
+	// 可调数值参数：ERP 因子乘在 info->erp 上；CFM 只有在 >0 时写入 info->cfm（其余保持求解器默认）。
+	btScalar m_lengthErpFactor;
+	btScalar m_lengthCfm;
+	btScalar m_coneErpFactor;
+	btScalar m_coneCfm;
+
+	// 最近一次 getInfo2 计算的姿态角/距离，仅供调试与测试读取（mutable，不参与求解）。
+	mutable btScalar m_lastAngleA;
+	mutable btScalar m_lastAngleB;
+	mutable btScalar m_lastDistance;
+
+	void fillConeRow(btConstraintInfo2* info, int row, bool sideIsA, btScalar& outAngle) const;
+
+public:
+	BT_DECLARE_ALIGNED_ALLOCATOR();
+
+	btSphericalConeRodConstraint(btRigidBody& rbA, btRigidBody& rbB,
+								 const btVector3& pivotInA, const btVector3& pivotInB,
+								 btScalar length);
+
+	virtual ~btSphericalConeRodConstraint()
+	{
+	}
+
+	// 设置/读取某侧圆锥限位。enabled=false 关闭；halfAngle >= pi（或非有限）时视为退化为球并关闭该侧限位；
+	// axisLocal 会在归一化前校验长度，非法时使用默认值 (0,-1,0)（或保留旧轴）并关闭该侧限位。
+	void setConeLimitA(bool enabled, const btVector3& axisLocal, btScalar halfAngle);
+	void setConeLimitB(bool enabled, const btVector3& axisLocal, btScalar halfAngle);
+	bool getConeLimitAEnabled() const { return m_coneAEnabled; }
+	bool getConeLimitBEnabled() const { return m_coneBEnabled; }
+	const btVector3& getConeAxisA() const { return m_axisA; }
+	const btVector3& getConeAxisB() const { return m_axisB; }
+	btScalar getConeHalfAngleA() const { return m_halfAngleA; }
+	btScalar getConeHalfAngleB() const { return m_halfAngleB; }
+
+	btScalar getLength() const { return m_length; }
+	void setLength(btScalar length) { m_length = length; }
+	const btVector3& getPivotInA() const { return m_pivotInA; }
+	const btVector3& getPivotInB() const { return m_pivotInB; }
+	void setPivotInA(const btVector3& p) { m_pivotInA = p; }
+	void setPivotInB(const btVector3& p) { m_pivotInB = p; }
+
+	void setLengthErpFactor(btScalar factor) { m_lengthErpFactor = factor; }
+	btScalar getLengthErpFactor() const { return m_lengthErpFactor; }
+	void setLengthCfm(btScalar cfm) { m_lengthCfm = cfm; }
+	btScalar getLengthCfm() const { return m_lengthCfm; }
+	void setConeErpFactor(btScalar factor) { m_coneErpFactor = factor; }
+	btScalar getConeErpFactor() const { return m_coneErpFactor; }
+	void setConeCfm(btScalar cfm) { m_coneCfm = cfm; }
+	btScalar getConeCfm() const { return m_coneCfm; }
+
+	btScalar getCurrentAngleA() const { return m_lastAngleA; }
+	btScalar getCurrentAngleB() const { return m_lastAngleB; }
+	btScalar getCurrentDistance() const { return m_lastDistance; }
+
+	virtual void getInfo1(btConstraintInfo1* info);
+	virtual void getInfo2(btConstraintInfo2* info);
+
+	// btTypedConstraint 纯虚接口：支持通过 btTypedConstraint::setParam/getParam 调整
+	// ERP/CFM 因子。axis 约定：-1=全部；0=距离行；1=A 侧圆锥；2=B 侧圆锥。
+	virtual void setParam(int num, btScalar value, int axis = -1);
+	virtual btScalar getParam(int num, int axis = -1) const;
+};
+
+#endif // BT_SPHERICAL_CONE_ROD_CONSTRAINT_H

@@ -2548,77 +2548,77 @@ declare module Ammo {
     }
     /** TypedConstraint is the baseclass for Bullet constraints and vehicles
      * @remarks IDL: `interface btTypedConstraint`
-     * @remarks C++: `class btTypedConstraint` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:76)
+     * @remarks C++: `class btTypedConstraint` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:77)
      */
     class btTypedConstraint {
         /** enableFeedback will allow to read the applied linear and angular impulse
          * use getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information
          * @remarks IDL: `void enableFeedback(boolean needsFeedback);`
-         * @remarks C++: `void enableFeedback(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322)
+         * @remarks C++: `void enableFeedback(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324)
          */
         enableFeedback(needsFeedback: boolean): void;
         /** @remarks IDL: `float getBreakingImpulseThreshold();`
-         * @remarks C++: `btScalar getBreakingImpulseThreshold() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221)
+         * @remarks C++: `btScalar getBreakingImpulseThreshold() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223)
          */
         getBreakingImpulseThreshold(): number;
         /** @remarks IDL: `void setBreakingImpulseThreshold([Const] float threshold);`
-         * @remarks C++: `void setBreakingImpulseThreshold(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226)
+         * @remarks C++: `void setBreakingImpulseThreshold(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228)
          */
         setBreakingImpulseThreshold(threshold: number): void;
         /** return the local value of parameter
          * @remarks IDL: `float getParam(long num, long axis);`
-         * @remarks C++: `btScalar getParam(int, int) const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354)
+         * @remarks C++: `btScalar getParam(int, int) const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356)
          */
         getParam(num: number, axis: number): number;
         /** override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).
          * If no axis is provided, it uses the default axis for this constraint.
          * @remarks IDL: `void setParam(long num, float value, long axis);`
-         * @remarks C++: `void setParam(int, btScalar, int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351)
+         * @remarks C++: `void setParam(int, btScalar, int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353)
          */
         setParam(num: number, value: number, axis: number): void;
         /** @remarks IDL: `long getConstraintType();`
-         * @remarks C++: `btTypedConstraintType getConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335)
+         * @remarks C++: `btTypedConstraintType getConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337)
          */
         getConstraintType(): number;
         /** getAppliedImpulse is an estimated total applied impulse.
          * This feedback could be used to determine breaking constraints or playing sounds.
          * @remarks IDL: `float getAppliedImpulse();`
-         * @remarks C++: `btScalar getAppliedImpulse() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329)
+         * @remarks C++: `btScalar getAppliedImpulse() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331)
          */
         getAppliedImpulse(): number;
         /** @remarks IDL: `long getUserConstraintType();`
-         * @remarks C++: `int getUserConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264)
+         * @remarks C++: `int getUserConstraintType() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266)
          */
         getUserConstraintType(): number;
         /** @remarks IDL: `void setUserConstraintType(long userConstraintType);`
-         * @remarks C++: `void setUserConstraintType(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269)
+         * @remarks C++: `void setUserConstraintType(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271)
          */
         setUserConstraintType(userConstraintType: number): void;
         /** @remarks IDL: `long getUserConstraintId();`
-         * @remarks C++: `int getUserConstraintId() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279)
+         * @remarks C++: `int getUserConstraintId() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281)
          */
         getUserConstraintId(): number;
         /** @remarks IDL: `void setUserConstraintId(long uid);`
-         * @remarks C++: `void setUserConstraintId(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274)
+         * @remarks C++: `void setUserConstraintId(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276)
          */
         setUserConstraintId(uid: number): void;
         /** @remarks IDL: `boolean isEnabled();`
-         * @remarks C++: `bool isEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231)
+         * @remarks C++: `bool isEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233)
          */
         isEnabled(): boolean;
         /** @remarks IDL: `void setEnabled(boolean enabled);`
-         * @remarks C++: `void setEnabled(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236)
+         * @remarks C++: `void setEnabled(bool);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238)
          */
         setEnabled(enabled: boolean): void;
-        /** 设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）
+        /** 设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）
          * mode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）
          * @remarks IDL: `void setOneWayMode(long mode);`
-         * @remarks C++: `void setOneWayMode(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168)
+         * @remarks C++: `void setOneWayMode(int);` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169)
          */
         setOneWayMode(mode: number): void;
         /** 获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）
          * @remarks IDL: `long getOneWayMode();`
-         * @remarks C++: `int getOneWayMode() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179)
+         * @remarks C++: `int getOneWayMode() const;` (bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181)
          */
         getOneWayMode(): number;
     }
@@ -2825,6 +2825,115 @@ declare module Ammo {
          * @remarks C++: `void setMotorTargetInConstraintSpace(const btQuaternion &);` (bullet/src/BulletDynamics/ConstraintSolver/btConeTwistConstraint.h:276)
          */
         setMotorTargetInConstraintSpace(q: btQuaternion): void;
+    }
+    /** TypedConstraint is the baseclass for Bullet constraints and vehicles
+     * @remarks IDL: `interface btSphericalConeRodConstraint`
+     * @remarks C++: `class btSphericalConeRodConstraint` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:23)
+     */
+    class btSphericalConeRodConstraint extends btTypedConstraint {
+        constructor(rbA: btRigidBody, rbB: btRigidBody, pivotInA: btVector3, pivotInB: btVector3, length: number);
+        /** 设置/读取某侧圆锥限位。enabled=false 关闭；halfAngle >= pi（或非有限）时视为退化为球并关闭该侧限位；
+         * axisLocal 会在归一化前校验长度，非法时使用默认值 (0,-1,0)（或保留旧轴）并关闭该侧限位。
+         * @remarks IDL: `void setConeLimitA(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);`
+         * @remarks C++: `void setConeLimitA(bool, const btVector3 &, btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:63)
+         */
+        setConeLimitA(enabled: boolean, axisLocal: btVector3, halfAngle: number): void;
+        /** @remarks IDL: `void setConeLimitB(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);`
+         * @remarks C++: `void setConeLimitB(bool, const btVector3 &, btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:64)
+         */
+        setConeLimitB(enabled: boolean, axisLocal: btVector3, halfAngle: number): void;
+        /** @remarks IDL: `boolean getConeLimitAEnabled();`
+         * @remarks C++: `bool getConeLimitAEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:65)
+         */
+        getConeLimitAEnabled(): boolean;
+        /** @remarks IDL: `boolean getConeLimitBEnabled();`
+         * @remarks C++: `bool getConeLimitBEnabled() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:66)
+         */
+        getConeLimitBEnabled(): boolean;
+        /** @remarks IDL: `btVector3 getConeAxisA();`
+         * @remarks C++: `const btVector3 & getConeAxisA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:67)
+         */
+        getConeAxisA(): btVector3;
+        /** @remarks IDL: `btVector3 getConeAxisB();`
+         * @remarks C++: `const btVector3 & getConeAxisB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:68)
+         */
+        getConeAxisB(): btVector3;
+        /** @remarks IDL: `float getConeHalfAngleA();`
+         * @remarks C++: `btScalar getConeHalfAngleA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:69)
+         */
+        getConeHalfAngleA(): number;
+        /** @remarks IDL: `float getConeHalfAngleB();`
+         * @remarks C++: `btScalar getConeHalfAngleB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:70)
+         */
+        getConeHalfAngleB(): number;
+        /** @remarks IDL: `float getLength();`
+         * @remarks C++: `btScalar getLength() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:72)
+         */
+        getLength(): number;
+        /** @remarks IDL: `void setLength(float length);`
+         * @remarks C++: `void setLength(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:73)
+         */
+        setLength(length: number): void;
+        /** @remarks IDL: `btVector3 getPivotInA();`
+         * @remarks C++: `const btVector3 & getPivotInA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:74)
+         */
+        getPivotInA(): btVector3;
+        /** @remarks IDL: `btVector3 getPivotInB();`
+         * @remarks C++: `const btVector3 & getPivotInB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:75)
+         */
+        getPivotInB(): btVector3;
+        /** @remarks IDL: `void setPivotInA([Const, Ref] btVector3 pivot);`
+         * @remarks C++: `void setPivotInA(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:76)
+         */
+        setPivotInA(pivot: btVector3): void;
+        /** @remarks IDL: `void setPivotInB([Const, Ref] btVector3 pivot);`
+         * @remarks C++: `void setPivotInB(const btVector3 &);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:77)
+         */
+        setPivotInB(pivot: btVector3): void;
+        /** @remarks IDL: `void setLengthErpFactor(float factor);`
+         * @remarks C++: `void setLengthErpFactor(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:79)
+         */
+        setLengthErpFactor(factor: number): void;
+        /** @remarks IDL: `float getLengthErpFactor();`
+         * @remarks C++: `btScalar getLengthErpFactor() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:80)
+         */
+        getLengthErpFactor(): number;
+        /** @remarks IDL: `void setLengthCfm(float cfm);`
+         * @remarks C++: `void setLengthCfm(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:81)
+         */
+        setLengthCfm(cfm: number): void;
+        /** @remarks IDL: `float getLengthCfm();`
+         * @remarks C++: `btScalar getLengthCfm() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:82)
+         */
+        getLengthCfm(): number;
+        /** @remarks IDL: `void setConeErpFactor(float factor);`
+         * @remarks C++: `void setConeErpFactor(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:83)
+         */
+        setConeErpFactor(factor: number): void;
+        /** @remarks IDL: `float getConeErpFactor();`
+         * @remarks C++: `btScalar getConeErpFactor() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:84)
+         */
+        getConeErpFactor(): number;
+        /** @remarks IDL: `void setConeCfm(float cfm);`
+         * @remarks C++: `void setConeCfm(btScalar);` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:85)
+         */
+        setConeCfm(cfm: number): void;
+        /** @remarks IDL: `float getConeCfm();`
+         * @remarks C++: `btScalar getConeCfm() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:86)
+         */
+        getConeCfm(): number;
+        /** @remarks IDL: `float getCurrentAngleA();`
+         * @remarks C++: `btScalar getCurrentAngleA() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:88)
+         */
+        getCurrentAngleA(): number;
+        /** @remarks IDL: `float getCurrentAngleB();`
+         * @remarks C++: `btScalar getCurrentAngleB() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:89)
+         */
+        getCurrentAngleB(): number;
+        /** @remarks IDL: `float getCurrentDistance();`
+         * @remarks C++: `btScalar getCurrentDistance() const;` (bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:90)
+         */
+        getCurrentDistance(): number;
     }
     /** hinge constraint between two rigidbodies each with a pivotpoint that descibes the axis location in local space
      * axis defines the orientation of the hinge axis

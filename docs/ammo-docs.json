@@ -2,12 +2,12 @@
   "generator": "libclang raw_comment",
   "libclang": "C:\\Program Files\\LLVM\\bin\\libclang.dll",
   "coverage": {
-    "interfaces": 137,
-    "classes_with_docs": 107,
+    "interfaces": 138,
+    "classes_with_docs": 108,
     "classes_skipped": 21,
-    "members_total": 717,
-    "members_documented": 239,
-    "member_percent": 33.33
+    "members_total": 742,
+    "members_documented": 240,
+    "member_percent": 32.35
   },
   "skipped": [
     "ConcreteContactResultCallback",
@@ -6027,97 +6027,97 @@
       "doc": "TypedConstraint is the baseclass for Bullet constraints and vehicles",
       "idl": "interface btTypedConstraint",
       "cpp": "class btTypedConstraint",
-      "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:76",
+      "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:77",
       "members": {
         "enableFeedback": {
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
           "idl": "void enableFeedback(boolean needsFeedback);",
           "cpp": "void enableFeedback(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
         },
         "getBreakingImpulseThreshold": {
           "doc": "",
           "idl": "float getBreakingImpulseThreshold();",
           "cpp": "btScalar getBreakingImpulseThreshold() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
         },
         "setBreakingImpulseThreshold": {
           "doc": "",
           "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
           "cpp": "void setBreakingImpulseThreshold(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
         },
         "getParam": {
           "doc": "return the local value of parameter",
           "idl": "float getParam(long num, long axis);",
           "cpp": "btScalar getParam(int, int) const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
         },
         "setParam": {
           "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
           "idl": "void setParam(long num, float value, long axis);",
           "cpp": "void setParam(int, btScalar, int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
         },
         "getConstraintType": {
           "doc": "",
           "idl": "long getConstraintType();",
           "cpp": "btTypedConstraintType getConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
         },
         "getAppliedImpulse": {
           "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
           "idl": "float getAppliedImpulse();",
           "cpp": "btScalar getAppliedImpulse() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
         },
         "getUserConstraintType": {
           "doc": "",
           "idl": "long getUserConstraintType();",
           "cpp": "int getUserConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
         },
         "setUserConstraintType": {
           "doc": "",
           "idl": "void setUserConstraintType(long userConstraintType);",
           "cpp": "void setUserConstraintType(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
         },
         "getUserConstraintId": {
           "doc": "",
           "idl": "long getUserConstraintId();",
           "cpp": "int getUserConstraintId() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
         },
         "setUserConstraintId": {
           "doc": "",
           "idl": "void setUserConstraintId(long uid);",
           "cpp": "void setUserConstraintId(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
         },
         "isEnabled": {
           "doc": "",
           "idl": "boolean isEnabled();",
           "cpp": "bool isEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
         },
         "setEnabled": {
           "doc": "",
           "idl": "void setEnabled(boolean enabled);",
           "cpp": "void setEnabled(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
         },
         "setOneWayMode": {
-          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
           "idl": "void setOneWayMode(long mode);",
           "cpp": "void setOneWayMode(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
         },
         "getOneWayMode": {
           "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
           "idl": "long getOneWayMode();",
           "cpp": "int getOneWayMode() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
         }
       }
     },
@@ -6161,91 +6161,91 @@
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
           "idl": "void enableFeedback(boolean needsFeedback);",
           "cpp": "void enableFeedback(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
         },
         "getBreakingImpulseThreshold": {
           "doc": "",
           "idl": "float getBreakingImpulseThreshold();",
           "cpp": "btScalar getBreakingImpulseThreshold() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
         },
         "setBreakingImpulseThreshold": {
           "doc": "",
           "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
           "cpp": "void setBreakingImpulseThreshold(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
         },
         "getParam": {
           "doc": "return the local value of parameter",
           "idl": "float getParam(long num, long axis);",
           "cpp": "btScalar getParam(int, int) const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
         },
         "setParam": {
           "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
           "idl": "void setParam(long num, float value, long axis);",
           "cpp": "void setParam(int, btScalar, int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
         },
         "getConstraintType": {
           "doc": "",
           "idl": "long getConstraintType();",
           "cpp": "btTypedConstraintType getConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
         },
         "getAppliedImpulse": {
           "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
           "idl": "float getAppliedImpulse();",
           "cpp": "btScalar getAppliedImpulse() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
         },
         "getUserConstraintType": {
           "doc": "",
           "idl": "long getUserConstraintType();",
           "cpp": "int getUserConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
         },
         "setUserConstraintType": {
           "doc": "",
           "idl": "void setUserConstraintType(long userConstraintType);",
           "cpp": "void setUserConstraintType(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
         },
         "getUserConstraintId": {
           "doc": "",
           "idl": "long getUserConstraintId();",
           "cpp": "int getUserConstraintId() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
         },
         "setUserConstraintId": {
           "doc": "",
           "idl": "void setUserConstraintId(long uid);",
           "cpp": "void setUserConstraintId(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
         },
         "isEnabled": {
           "doc": "",
           "idl": "boolean isEnabled();",
           "cpp": "bool isEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
         },
         "setEnabled": {
           "doc": "",
           "idl": "void setEnabled(boolean enabled);",
           "cpp": "void setEnabled(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
         },
         "setOneWayMode": {
-          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
           "idl": "void setOneWayMode(long mode);",
           "cpp": "void setOneWayMode(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
         },
         "getOneWayMode": {
           "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
           "idl": "long getOneWayMode();",
           "cpp": "int getOneWayMode() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
         }
       }
     },
@@ -6307,91 +6307,91 @@
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
           "idl": "void enableFeedback(boolean needsFeedback);",
           "cpp": "void enableFeedback(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
         },
         "getBreakingImpulseThreshold": {
           "doc": "",
           "idl": "float getBreakingImpulseThreshold();",
           "cpp": "btScalar getBreakingImpulseThreshold() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
         },
         "setBreakingImpulseThreshold": {
           "doc": "",
           "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
           "cpp": "void setBreakingImpulseThreshold(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
         },
         "getParam": {
           "doc": "return the local value of parameter",
           "idl": "float getParam(long num, long axis);",
           "cpp": "btScalar getParam(int, int) const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
         },
         "setParam": {
           "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
           "idl": "void setParam(long num, float value, long axis);",
           "cpp": "void setParam(int, btScalar, int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
         },
         "getConstraintType": {
           "doc": "",
           "idl": "long getConstraintType();",
           "cpp": "btTypedConstraintType getConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
         },
         "getAppliedImpulse": {
           "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
           "idl": "float getAppliedImpulse();",
           "cpp": "btScalar getAppliedImpulse() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
         },
         "getUserConstraintType": {
           "doc": "",
           "idl": "long getUserConstraintType();",
           "cpp": "int getUserConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
         },
         "setUserConstraintType": {
           "doc": "",
           "idl": "void setUserConstraintType(long userConstraintType);",
           "cpp": "void setUserConstraintType(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
         },
         "getUserConstraintId": {
           "doc": "",
           "idl": "long getUserConstraintId();",
           "cpp": "int getUserConstraintId() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
         },
         "setUserConstraintId": {
           "doc": "",
           "idl": "void setUserConstraintId(long uid);",
           "cpp": "void setUserConstraintId(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
         },
         "isEnabled": {
           "doc": "",
           "idl": "boolean isEnabled();",
           "cpp": "bool isEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
         },
         "setEnabled": {
           "doc": "",
           "idl": "void setEnabled(boolean enabled);",
           "cpp": "void setEnabled(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
         },
         "setOneWayMode": {
-          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
           "idl": "void setOneWayMode(long mode);",
           "cpp": "void setOneWayMode(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
         },
         "getOneWayMode": {
           "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
           "idl": "long getOneWayMode();",
           "cpp": "int getOneWayMode() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
         }
       }
     },
@@ -6489,91 +6489,91 @@
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
           "idl": "void enableFeedback(boolean needsFeedback);",
           "cpp": "void enableFeedback(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
         },
         "getBreakingImpulseThreshold": {
           "doc": "",
           "idl": "float getBreakingImpulseThreshold();",
           "cpp": "btScalar getBreakingImpulseThreshold() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
         },
         "setBreakingImpulseThreshold": {
           "doc": "",
           "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
           "cpp": "void setBreakingImpulseThreshold(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
         },
         "getParam": {
           "doc": "return the local value of parameter",
           "idl": "float getParam(long num, long axis);",
           "cpp": "btScalar getParam(int, int) const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
         },
         "setParam": {
           "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
           "idl": "void setParam(long num, float value, long axis);",
           "cpp": "void setParam(int, btScalar, int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
         },
         "getConstraintType": {
           "doc": "",
           "idl": "long getConstraintType();",
           "cpp": "btTypedConstraintType getConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
         },
         "getAppliedImpulse": {
           "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
           "idl": "float getAppliedImpulse();",
           "cpp": "btScalar getAppliedImpulse() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
         },
         "getUserConstraintType": {
           "doc": "",
           "idl": "long getUserConstraintType();",
           "cpp": "int getUserConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
         },
         "setUserConstraintType": {
           "doc": "",
           "idl": "void setUserConstraintType(long userConstraintType);",
           "cpp": "void setUserConstraintType(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
         },
         "getUserConstraintId": {
           "doc": "",
           "idl": "long getUserConstraintId();",
           "cpp": "int getUserConstraintId() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
         },
         "setUserConstraintId": {
           "doc": "",
           "idl": "void setUserConstraintId(long uid);",
           "cpp": "void setUserConstraintId(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
         },
         "isEnabled": {
           "doc": "",
           "idl": "boolean isEnabled();",
           "cpp": "bool isEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
         },
         "setEnabled": {
           "doc": "",
           "idl": "void setEnabled(boolean enabled);",
           "cpp": "void setEnabled(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
         },
         "setOneWayMode": {
-          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
           "idl": "void setOneWayMode(long mode);",
           "cpp": "void setOneWayMode(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
         },
         "getOneWayMode": {
           "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
           "idl": "long getOneWayMode();",
           "cpp": "int getOneWayMode() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
         }
       }
     },
@@ -6642,91 +6642,339 @@
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
           "idl": "void enableFeedback(boolean needsFeedback);",
           "cpp": "void enableFeedback(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
         },
         "getBreakingImpulseThreshold": {
           "doc": "",
           "idl": "float getBreakingImpulseThreshold();",
           "cpp": "btScalar getBreakingImpulseThreshold() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
         },
         "setBreakingImpulseThreshold": {
           "doc": "",
           "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
           "cpp": "void setBreakingImpulseThreshold(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
         },
         "getParam": {
           "doc": "return the local value of parameter",
           "idl": "float getParam(long num, long axis);",
           "cpp": "btScalar getParam(int, int) const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
         },
         "setParam": {
           "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
           "idl": "void setParam(long num, float value, long axis);",
           "cpp": "void setParam(int, btScalar, int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
         },
         "getConstraintType": {
           "doc": "",
           "idl": "long getConstraintType();",
           "cpp": "btTypedConstraintType getConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
         },
         "getAppliedImpulse": {
           "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
           "idl": "float getAppliedImpulse();",
           "cpp": "btScalar getAppliedImpulse() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
         },
         "getUserConstraintType": {
           "doc": "",
           "idl": "long getUserConstraintType();",
           "cpp": "int getUserConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
         },
         "setUserConstraintType": {
           "doc": "",
           "idl": "void setUserConstraintType(long userConstraintType);",
           "cpp": "void setUserConstraintType(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
         },
         "getUserConstraintId": {
           "doc": "",
           "idl": "long getUserConstraintId();",
           "cpp": "int getUserConstraintId() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
         },
         "setUserConstraintId": {
           "doc": "",
           "idl": "void setUserConstraintId(long uid);",
           "cpp": "void setUserConstraintId(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
         },
         "isEnabled": {
           "doc": "",
           "idl": "boolean isEnabled();",
           "cpp": "bool isEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
         },
         "setEnabled": {
           "doc": "",
           "idl": "void setEnabled(boolean enabled);",
           "cpp": "void setEnabled(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
         },
         "setOneWayMode": {
-          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
           "idl": "void setOneWayMode(long mode);",
           "cpp": "void setOneWayMode(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
         },
         "getOneWayMode": {
           "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
           "idl": "long getOneWayMode();",
           "cpp": "int getOneWayMode() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
+        }
+      }
+    },
+    "btSphericalConeRodConstraint": {
+      "doc": "TypedConstraint is the baseclass for Bullet constraints and vehicles",
+      "idl": "interface btSphericalConeRodConstraint",
+      "cpp": "class btSphericalConeRodConstraint",
+      "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:23",
+      "members": {
+        "setConeLimitA": {
+          "doc": "设置/读取某侧圆锥限位。enabled=false 关闭；halfAngle >= pi（或非有限）时视为退化为球并关闭该侧限位；\naxisLocal 会在归一化前校验长度，非法时使用默认值 (0,-1,0)（或保留旧轴）并关闭该侧限位。",
+          "idl": "void setConeLimitA(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);",
+          "cpp": "void setConeLimitA(bool, const btVector3 &, btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:63"
+        },
+        "setConeLimitB": {
+          "doc": "",
+          "idl": "void setConeLimitB(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);",
+          "cpp": "void setConeLimitB(bool, const btVector3 &, btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:64"
+        },
+        "getConeLimitAEnabled": {
+          "doc": "",
+          "idl": "boolean getConeLimitAEnabled();",
+          "cpp": "bool getConeLimitAEnabled() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:65"
+        },
+        "getConeLimitBEnabled": {
+          "doc": "",
+          "idl": "boolean getConeLimitBEnabled();",
+          "cpp": "bool getConeLimitBEnabled() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:66"
+        },
+        "getConeAxisA": {
+          "doc": "",
+          "idl": "btVector3 getConeAxisA();",
+          "cpp": "const btVector3 & getConeAxisA() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:67"
+        },
+        "getConeAxisB": {
+          "doc": "",
+          "idl": "btVector3 getConeAxisB();",
+          "cpp": "const btVector3 & getConeAxisB() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:68"
+        },
+        "getConeHalfAngleA": {
+          "doc": "",
+          "idl": "float getConeHalfAngleA();",
+          "cpp": "btScalar getConeHalfAngleA() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:69"
+        },
+        "getConeHalfAngleB": {
+          "doc": "",
+          "idl": "float getConeHalfAngleB();",
+          "cpp": "btScalar getConeHalfAngleB() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:70"
+        },
+        "getLength": {
+          "doc": "",
+          "idl": "float getLength();",
+          "cpp": "btScalar getLength() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:72"
+        },
+        "setLength": {
+          "doc": "",
+          "idl": "void setLength(float length);",
+          "cpp": "void setLength(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:73"
+        },
+        "getPivotInA": {
+          "doc": "",
+          "idl": "btVector3 getPivotInA();",
+          "cpp": "const btVector3 & getPivotInA() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:74"
+        },
+        "getPivotInB": {
+          "doc": "",
+          "idl": "btVector3 getPivotInB();",
+          "cpp": "const btVector3 & getPivotInB() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:75"
+        },
+        "setPivotInA": {
+          "doc": "",
+          "idl": "void setPivotInA([Const, Ref] btVector3 pivot);",
+          "cpp": "void setPivotInA(const btVector3 &);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:76"
+        },
+        "setPivotInB": {
+          "doc": "",
+          "idl": "void setPivotInB([Const, Ref] btVector3 pivot);",
+          "cpp": "void setPivotInB(const btVector3 &);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:77"
+        },
+        "setLengthErpFactor": {
+          "doc": "",
+          "idl": "void setLengthErpFactor(float factor);",
+          "cpp": "void setLengthErpFactor(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:79"
+        },
+        "getLengthErpFactor": {
+          "doc": "",
+          "idl": "float getLengthErpFactor();",
+          "cpp": "btScalar getLengthErpFactor() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:80"
+        },
+        "setLengthCfm": {
+          "doc": "",
+          "idl": "void setLengthCfm(float cfm);",
+          "cpp": "void setLengthCfm(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:81"
+        },
+        "getLengthCfm": {
+          "doc": "",
+          "idl": "float getLengthCfm();",
+          "cpp": "btScalar getLengthCfm() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:82"
+        },
+        "setConeErpFactor": {
+          "doc": "",
+          "idl": "void setConeErpFactor(float factor);",
+          "cpp": "void setConeErpFactor(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:83"
+        },
+        "getConeErpFactor": {
+          "doc": "",
+          "idl": "float getConeErpFactor();",
+          "cpp": "btScalar getConeErpFactor() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:84"
+        },
+        "setConeCfm": {
+          "doc": "",
+          "idl": "void setConeCfm(float cfm);",
+          "cpp": "void setConeCfm(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:85"
+        },
+        "getConeCfm": {
+          "doc": "",
+          "idl": "float getConeCfm();",
+          "cpp": "btScalar getConeCfm() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:86"
+        },
+        "getCurrentAngleA": {
+          "doc": "",
+          "idl": "float getCurrentAngleA();",
+          "cpp": "btScalar getCurrentAngleA() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:88"
+        },
+        "getCurrentAngleB": {
+          "doc": "",
+          "idl": "float getCurrentAngleB();",
+          "cpp": "btScalar getCurrentAngleB() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:89"
+        },
+        "getCurrentDistance": {
+          "doc": "",
+          "idl": "float getCurrentDistance();",
+          "cpp": "btScalar getCurrentDistance() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h:90"
+        },
+        "enableFeedback": {
+          "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
+          "idl": "void enableFeedback(boolean needsFeedback);",
+          "cpp": "void enableFeedback(bool);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
+        },
+        "getBreakingImpulseThreshold": {
+          "doc": "",
+          "idl": "float getBreakingImpulseThreshold();",
+          "cpp": "btScalar getBreakingImpulseThreshold() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
+        },
+        "setBreakingImpulseThreshold": {
+          "doc": "",
+          "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
+          "cpp": "void setBreakingImpulseThreshold(btScalar);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
+        },
+        "getParam": {
+          "doc": "return the local value of parameter",
+          "idl": "float getParam(long num, long axis);",
+          "cpp": "btScalar getParam(int, int) const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
+        },
+        "setParam": {
+          "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
+          "idl": "void setParam(long num, float value, long axis);",
+          "cpp": "void setParam(int, btScalar, int);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
+        },
+        "getConstraintType": {
+          "doc": "",
+          "idl": "long getConstraintType();",
+          "cpp": "btTypedConstraintType getConstraintType() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
+        },
+        "getAppliedImpulse": {
+          "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
+          "idl": "float getAppliedImpulse();",
+          "cpp": "btScalar getAppliedImpulse() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
+        },
+        "getUserConstraintType": {
+          "doc": "",
+          "idl": "long getUserConstraintType();",
+          "cpp": "int getUserConstraintType() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
+        },
+        "setUserConstraintType": {
+          "doc": "",
+          "idl": "void setUserConstraintType(long userConstraintType);",
+          "cpp": "void setUserConstraintType(int);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
+        },
+        "getUserConstraintId": {
+          "doc": "",
+          "idl": "long getUserConstraintId();",
+          "cpp": "int getUserConstraintId() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
+        },
+        "setUserConstraintId": {
+          "doc": "",
+          "idl": "void setUserConstraintId(long uid);",
+          "cpp": "void setUserConstraintId(int);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
+        },
+        "isEnabled": {
+          "doc": "",
+          "idl": "boolean isEnabled();",
+          "cpp": "bool isEnabled() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
+        },
+        "setEnabled": {
+          "doc": "",
+          "idl": "void setEnabled(boolean enabled);",
+          "cpp": "void setEnabled(bool);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
+        },
+        "setOneWayMode": {
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "idl": "void setOneWayMode(long mode);",
+          "cpp": "void setOneWayMode(int);",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
+        },
+        "getOneWayMode": {
+          "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
+          "idl": "long getOneWayMode();",
+          "cpp": "int getOneWayMode() const;",
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
         }
       }
     },
@@ -6782,91 +7030,91 @@
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
           "idl": "void enableFeedback(boolean needsFeedback);",
           "cpp": "void enableFeedback(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
         },
         "getBreakingImpulseThreshold": {
           "doc": "",
           "idl": "float getBreakingImpulseThreshold();",
           "cpp": "btScalar getBreakingImpulseThreshold() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
         },
         "setBreakingImpulseThreshold": {
           "doc": "",
           "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
           "cpp": "void setBreakingImpulseThreshold(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
         },
         "getParam": {
           "doc": "return the local value of parameter",
           "idl": "float getParam(long num, long axis);",
           "cpp": "btScalar getParam(int, int) const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
         },
         "setParam": {
           "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
           "idl": "void setParam(long num, float value, long axis);",
           "cpp": "void setParam(int, btScalar, int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
         },
         "getConstraintType": {
           "doc": "",
           "idl": "long getConstraintType();",
           "cpp": "btTypedConstraintType getConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
         },
         "getAppliedImpulse": {
           "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
           "idl": "float getAppliedImpulse();",
           "cpp": "btScalar getAppliedImpulse() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
         },
         "getUserConstraintType": {
           "doc": "",
           "idl": "long getUserConstraintType();",
           "cpp": "int getUserConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
         },
         "setUserConstraintType": {
           "doc": "",
           "idl": "void setUserConstraintType(long userConstraintType);",
           "cpp": "void setUserConstraintType(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
         },
         "getUserConstraintId": {
           "doc": "",
           "idl": "long getUserConstraintId();",
           "cpp": "int getUserConstraintId() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
         },
         "setUserConstraintId": {
           "doc": "",
           "idl": "void setUserConstraintId(long uid);",
           "cpp": "void setUserConstraintId(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
         },
         "isEnabled": {
           "doc": "",
           "idl": "boolean isEnabled();",
           "cpp": "bool isEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
         },
         "setEnabled": {
           "doc": "",
           "idl": "void setEnabled(boolean enabled);",
           "cpp": "void setEnabled(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
         },
         "setOneWayMode": {
-          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
           "idl": "void setOneWayMode(long mode);",
           "cpp": "void setOneWayMode(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
         },
         "getOneWayMode": {
           "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
           "idl": "long getOneWayMode();",
           "cpp": "int getOneWayMode() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
         }
       }
     },
@@ -6934,91 +7182,91 @@
           "doc": "enableFeedback will allow to read the applied linear and angular impulse\nuse getAppliedImpulse, getAppliedLinearImpulse and getAppliedAngularImpulse to read feedback information",
           "idl": "void enableFeedback(boolean needsFeedback);",
           "cpp": "void enableFeedback(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:322"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:324"
         },
         "getBreakingImpulseThreshold": {
           "doc": "",
           "idl": "float getBreakingImpulseThreshold();",
           "cpp": "btScalar getBreakingImpulseThreshold() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:221"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:223"
         },
         "setBreakingImpulseThreshold": {
           "doc": "",
           "idl": "void setBreakingImpulseThreshold([Const] float threshold);",
           "cpp": "void setBreakingImpulseThreshold(btScalar);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:226"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:228"
         },
         "getParam": {
           "doc": "return the local value of parameter",
           "idl": "float getParam(long num, long axis);",
           "cpp": "btScalar getParam(int, int) const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:354"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:356"
         },
         "setParam": {
           "doc": "override the default global value of a parameter (such as ERP or CFM), optionally provide the axis (0..5).\nIf no axis is provided, it uses the default axis for this constraint.",
           "idl": "void setParam(long num, float value, long axis);",
           "cpp": "void setParam(int, btScalar, int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:351"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:353"
         },
         "getConstraintType": {
           "doc": "",
           "idl": "long getConstraintType();",
           "cpp": "btTypedConstraintType getConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:335"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:337"
         },
         "getAppliedImpulse": {
           "doc": "getAppliedImpulse is an estimated total applied impulse.\nThis feedback could be used to determine breaking constraints or playing sounds.",
           "idl": "float getAppliedImpulse();",
           "cpp": "btScalar getAppliedImpulse() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:329"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:331"
         },
         "getUserConstraintType": {
           "doc": "",
           "idl": "long getUserConstraintType();",
           "cpp": "int getUserConstraintType() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:264"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:266"
         },
         "setUserConstraintType": {
           "doc": "",
           "idl": "void setUserConstraintType(long userConstraintType);",
           "cpp": "void setUserConstraintType(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:269"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:271"
         },
         "getUserConstraintId": {
           "doc": "",
           "idl": "long getUserConstraintId();",
           "cpp": "int getUserConstraintId() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:279"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:281"
         },
         "setUserConstraintId": {
           "doc": "",
           "idl": "void setUserConstraintId(long uid);",
           "cpp": "void setUserConstraintId(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:274"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:276"
         },
         "isEnabled": {
           "doc": "",
           "idl": "boolean isEnabled();",
           "cpp": "bool isEnabled() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:231"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:233"
         },
         "setEnabled": {
           "doc": "",
           "idl": "void setEnabled(boolean enabled);",
           "cpp": "void setEnabled(bool);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:236"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:238"
         },
         "setOneWayMode": {
-          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
+          "doc": "设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）\nmode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）",
           "idl": "void setOneWayMode(long mode);",
           "cpp": "void setOneWayMode(int);",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:168"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:169"
         },
         "getOneWayMode": {
           "doc": "获取单向约束模式（0 = 双向，1 = A→B，2 = B→A）",
           "idl": "long getOneWayMode();",
           "cpp": "int getOneWayMode() const;",
-          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:179"
+          "header": "bullet/src/BulletDynamics/ConstraintSolver/btTypedConstraint.h:181"
         }
       }
     },

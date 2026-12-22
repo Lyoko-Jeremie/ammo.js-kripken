@@ -950,6 +950,36 @@ interface btConeTwistConstraint {
 };
 btConeTwistConstraint implements btTypedConstraint;
 
+interface btSphericalConeRodConstraint {
+  void btSphericalConeRodConstraint([Ref] btRigidBody rbA, [Ref] btRigidBody rbB, [Const, Ref] btVector3 pivotInA, [Const, Ref] btVector3 pivotInB, float length);
+  void setConeLimitA(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);
+  void setConeLimitB(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);
+  [Const] boolean getConeLimitAEnabled();
+  [Const] boolean getConeLimitBEnabled();
+  [Const, Ref] btVector3 getConeAxisA();
+  [Const, Ref] btVector3 getConeAxisB();
+  [Const] float getConeHalfAngleA();
+  [Const] float getConeHalfAngleB();
+  [Const] float getLength();
+  void setLength(float length);
+  [Const, Ref] btVector3 getPivotInA();
+  [Const, Ref] btVector3 getPivotInB();
+  void setPivotInA([Const, Ref] btVector3 pivot);
+  void setPivotInB([Const, Ref] btVector3 pivot);
+  void setLengthErpFactor(float factor);
+  [Const] float getLengthErpFactor();
+  void setLengthCfm(float cfm);
+  [Const] float getLengthCfm();
+  void setConeErpFactor(float factor);
+  [Const] float getConeErpFactor();
+  void setConeCfm(float cfm);
+  [Const] float getConeCfm();
+  [Const] float getCurrentAngleA();
+  [Const] float getCurrentAngleB();
+  [Const] float getCurrentDistance();
+};
+btSphericalConeRodConstraint implements btTypedConstraint;
+
 interface btHingeConstraint {
   void btHingeConstraint ([Ref] btRigidBody rbA, [Ref] btRigidBody rbB, [Ref] btVector3 pivotInA, [Ref] btVector3 pivotInB, [Ref] btVector3 axisInA, [Ref] btVector3 axisInB, optional boolean useReferenceFrameA);
   //void btHingeConstraint ([Ref] btRigidBody rbA, [Ref] btVector3 pivotInA, [Ref] btVector3 axisInA, optional boolean useReferenceFrameA);

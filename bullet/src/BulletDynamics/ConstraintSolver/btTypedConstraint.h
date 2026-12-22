@@ -44,6 +44,7 @@ enum btTypedConstraintType
 	D6_SPRING_CONSTRAINT_TYPE,
 	GEAR_CONSTRAINT_TYPE,
 	FIXED_CONSTRAINT_TYPE,
+	SPHERICAL_CONE_ROD_CONSTRAINT_TYPE,
 	MAX_CONSTRAINT_TYPE
 };
 
@@ -87,7 +88,7 @@ ATTRIBUTE_ALIGNED16(class) btTypedConstraint : public btTypedObject
 	bool		m_isEnabled;
 	bool		m_needsFeedback;
 	int			m_overrideNumSolverIterations;
-	// 单向约束模式（仅对 btPoint2PointConstraint 生效）：
+	// 单向约束模式（对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效）：
 	// 0 = 双向（默认，保持原有行为）；1 = A→B（仅约束/驱动 B，A 不受反力）；2 = B→A（仅约束/驱动 A，B 不受反力）
 	int			m_oneWayMode;
 
@@ -163,11 +164,12 @@ public:
 		return m_overrideNumSolverIterations;
 	}
 
-	///设置单向约束模式（仅对 btPoint2PointConstraint 生效，其它约束类型保持双向）
+	///设置单向约束模式（仅对 btPoint2PointConstraint 与 btSphericalConeRodConstraint 生效，其它约束类型保持双向）
 	///mode: 0 = 双向（默认），1 = A→B（仅驱动 B 端，A 端不接收冲量），2 = B→A（仅驱动 A 端，B 端不接收冲量）
 	void setOneWayMode(int mode)
 	{
-		if (getConstraintType() != POINT2POINT_CONSTRAINT_TYPE)
+		if (getConstraintType() != POINT2POINT_CONSTRAINT_TYPE &&
+			getConstraintType() != SPHERICAL_CONE_ROD_CONSTRAINT_TYPE)
 		{
 			m_oneWayMode = 0;
 			return;
