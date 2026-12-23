@@ -956,6 +956,14 @@ interface btSphericalConeRodConstraint {
   void setConeLimitB(boolean enabled, [Const, Ref] btVector3 axisLocal, float halfAngle);
   [Const] boolean getConeLimitAEnabled();
   [Const] boolean getConeLimitBEnabled();
+  void setConeHardLimitEnabledA(boolean enabled);
+  void setConeHardLimitEnabledB(boolean enabled);
+  [Const] boolean getConeHardLimitEnabledA();
+  [Const] boolean getConeHardLimitEnabledB();
+  void setConeSoftCenteringEnabledA(boolean enabled);
+  void setConeSoftCenteringEnabledB(boolean enabled);
+  [Const] boolean getConeSoftCenteringEnabledA();
+  [Const] boolean getConeSoftCenteringEnabledB();
   [Const, Ref] btVector3 getConeAxisA();
   [Const, Ref] btVector3 getConeAxisB();
   [Const] float getConeHalfAngleA();

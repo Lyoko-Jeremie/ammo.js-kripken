@@ -23,6 +23,10 @@ btSphericalConeRodConstraint::btSphericalConeRodConstraint(btRigidBody& rbA, btR
 	  m_length(length),
 	  m_coneAEnabled(false),
 	  m_coneBEnabled(false),
+	  m_hardLimitAEnabled(false),
+	  m_hardLimitBEnabled(false),
+	  m_softCenteringAEnabled(false),
+	  m_softCenteringBEnabled(false),
 	  m_axisA(btScalar(0), btScalar(-1), btScalar(0)),
 	  m_axisB(btScalar(0), btScalar(-1), btScalar(0)),
 	  m_halfAngleA(SIMD_PI),
@@ -75,9 +79,14 @@ static bool normalizeConeAxisAndAngle(const btVector3& axisLocal, btScalar halfA
 void btSphericalConeRodConstraint::setConeLimitA(bool enabled, const btVector3& axisLocal, btScalar halfAngle)
 {
 	btScalar h = halfAngle;
-	m_coneAEnabled = enabled && normalizeConeAxisAndAngle(axisLocal, h, m_axisA, m_halfAngleA);
+	// 几何有效性独立保存：即使硬限位关闭，只要圆锥几何有效（轴合法且 halfAngle < pi），
+	// 软归中/抓取触发仍可按该几何工作。旧调用传 enabled=false 时硬限位与软归中默认关闭。
+	const bool geomValid = normalizeConeAxisAndAngle(axisLocal, h, m_axisA, m_halfAngleA);
+	m_coneAEnabled = geomValid;
+	m_hardLimitAEnabled = enabled && geomValid;
+	m_softCenteringAEnabled = enabled && geomValid;
 	// 保持可读的半角/轴：若禁用也存储归一化值（非法时用安全默认）。
-	if (!m_coneAEnabled && (!(h > btScalar(0)) || !(h <= SIMD_PI)))
+	if (!geomValid)
 	{
 		m_halfAngleA = SIMD_PI;
 	}
@@ -86,8 +95,11 @@ void btSphericalConeRodConstraint::setConeLimitA(bool enabled, const btVector3& 
 void btSphericalConeRodConstraint::setConeLimitB(bool enabled, const btVector3& axisLocal, btScalar halfAngle)
 {
 	btScalar h = halfAngle;
-	m_coneBEnabled = enabled && normalizeConeAxisAndAngle(axisLocal, h, m_axisB, m_halfAngleB);
-	if (!m_coneBEnabled && (!(h > btScalar(0)) || !(h <= SIMD_PI)))
+	const bool geomValid = normalizeConeAxisAndAngle(axisLocal, h, m_axisB, m_halfAngleB);
+	m_coneBEnabled = geomValid;
+	m_hardLimitBEnabled = enabled && geomValid;
+	m_softCenteringBEnabled = enabled && geomValid;
+	if (!geomValid)
 	{
 		m_halfAngleB = SIMD_PI;
 	}
@@ -105,11 +117,13 @@ void btSphericalConeRodConstraint::getInfo1(btConstraintInfo1* info)
 	}
 	if (m_swingCentering > btScalar(0))
 	{
-		if (m_coneAEnabled) swingRows += 1;
-		if (m_coneBEnabled) swingRows += 1;
+		if (m_coneAEnabled && m_softCenteringAEnabled) swingRows += 1;
+		if (m_coneBEnabled && m_softCenteringBEnabled) swingRows += 1;
 	}
 	const int bilateralRows = 1 + swingRows;
-	info->m_numConstraintRows = bilateralRows + (m_coneAEnabled ? 1 : 0) + (m_coneBEnabled ? 1 : 0);
+	const bool hardA = m_coneAEnabled && m_hardLimitAEnabled;
+	const bool hardB = m_coneBEnabled && m_hardLimitBEnabled;
+	info->m_numConstraintRows = bilateralRows + (hardA ? 1 : 0) + (hardB ? 1 : 0);
 	info->nub = bilateralRows;
 }
 
@@ -147,7 +161,7 @@ void btSphericalConeRodConstraint::getInfo2(btConstraintInfo2* info)
 	info->m_upperLimit[0] = SIMD_INFINITY;
 
 	int row = 1;
-	if (m_coneAEnabled)
+	if (m_coneAEnabled && m_hardLimitAEnabled)
 	{
 		btScalar angle = btScalar(0);
 		fillConeRow(info, row, true, angle);
@@ -158,7 +172,7 @@ void btSphericalConeRodConstraint::getInfo2(btConstraintInfo2* info)
 	{
 		m_lastAngleA = btScalar(0);
 	}
-	if (m_coneBEnabled)
+	if (m_coneBEnabled && m_hardLimitBEnabled)
 	{
 		btScalar angle = btScalar(0);
 		fillConeRow(info, row, false, angle);
@@ -177,12 +191,12 @@ void btSphericalConeRodConstraint::getInfo2(btConstraintInfo2* info)
 	}
 	if (m_swingCentering > btScalar(0))
 	{
-		if (m_coneAEnabled)
+		if (m_coneAEnabled && m_softCenteringAEnabled)
 		{
 			fillSoftConeRow(info, row, true, tA, tB, rA, rB, u, d);
 			++row;
 		}
-		if (m_coneBEnabled)
+		if (m_coneBEnabled && m_softCenteringBEnabled)
 		{
 			fillSoftConeRow(info, row, false, tA, tB, rA, rB, u, d);
 			++row;
@@ -238,7 +252,7 @@ void btSphericalConeRodConstraint::fillSwingRows(btConstraintInfo2* info, int fi
 
 	// 切向阻尼只在所有启用球面圆锥内部施加：越界时双边行会与单边硬限位行争夺同一切向自由度并抵消修正冲量。
 	{
-		if (m_coneAEnabled)
+		if (m_coneAEnabled && m_hardLimitAEnabled)
 		{
 			const btVector3 axisAWorld = tA.getBasis() * m_axisA;
 			btScalar cA = u.dot(axisAWorld);
@@ -249,7 +263,7 @@ void btSphericalConeRodConstraint::fillSwingRows(btConstraintInfo2* info, int fi
 				return;
 			}
 		}
-		if (m_coneBEnabled)
+		if (m_coneBEnabled && m_hardLimitBEnabled)
 		{
 			const btVector3 axisBWorld = tB.getBasis() * m_axisB;
 			btScalar cB = (-u).dot(axisBWorld);
@@ -383,7 +397,7 @@ void btSphericalConeRodConstraint::fillSoftConeRow(btConstraintInfo2* info, int 
 	// 隐式离散：theta_dot_new = (theta_dot_old - k*dt*theta) / (1 + c*dt + k*dt^2)；
 	// 每侧 k 限幅保证 dt^2 * k * activeCones <= 1，参数极大时也不发散。
 	btScalar k = m_swingCentering;
-	const int activeCones = (m_coneAEnabled ? 1 : 0) + (m_coneBEnabled ? 1 : 0);
+	const int activeCones = ((m_coneAEnabled && m_softCenteringAEnabled) ? 1 : 0) + ((m_coneBEnabled && m_softCenteringBEnabled) ? 1 : 0);
 	if (activeCones > 0 && k > btScalar(0))
 	{
 		const btScalar maxPerCone = btScalar(1) / (extDt * extDt * btScalar(activeCones));

@@ -29,6 +29,13 @@ protected:
 
 	bool m_coneAEnabled;
 	bool m_coneBEnabled;
+	// 球面圆锥三开关拆分：m_coneAEnabled/m_coneBEnabled 仅表示该侧圆锥几何有效（轴合法且 halfAngle < pi）；
+	// m_hardLimitAEnabled/BEnabled 控制是否写入单边硬限位行；m_softCenteringAEnabled/BEnabled 控制该侧是否写入软归中行。
+	// 抓取触发仍按几何判断，不受硬限位开关影响。
+	bool m_hardLimitAEnabled;
+	bool m_hardLimitBEnabled;
+	bool m_softCenteringAEnabled;
+	bool m_softCenteringBEnabled;
 	btVector3 m_axisA;      // 归一化本地轴（body A 坐标系）
 	btVector3 m_axisB;      // 归一化本地轴（body B 坐标系）
 	btScalar m_halfAngleA;  // 弧度，(0, pi]
@@ -74,6 +81,15 @@ public:
 	void setConeLimitB(bool enabled, const btVector3& axisLocal, btScalar halfAngle);
 	bool getConeLimitAEnabled() const { return m_coneAEnabled; }
 	bool getConeLimitBEnabled() const { return m_coneBEnabled; }
+	// 运行时三开关（默认：setConeLimitA/B 传入 enabled=true 时全开；几何无效时强制关闭）
+	void setConeHardLimitEnabledA(bool enabled) { m_hardLimitAEnabled = enabled && m_coneAEnabled; }
+	void setConeHardLimitEnabledB(bool enabled) { m_hardLimitBEnabled = enabled && m_coneBEnabled; }
+	bool getConeHardLimitEnabledA() const { return m_hardLimitAEnabled; }
+	bool getConeHardLimitEnabledB() const { return m_hardLimitBEnabled; }
+	void setConeSoftCenteringEnabledA(bool enabled) { m_softCenteringAEnabled = enabled && m_coneAEnabled; }
+	void setConeSoftCenteringEnabledB(bool enabled) { m_softCenteringBEnabled = enabled && m_coneBEnabled; }
+	bool getConeSoftCenteringEnabledA() const { return m_softCenteringAEnabled; }
+	bool getConeSoftCenteringEnabledB() const { return m_softCenteringBEnabled; }
 	const btVector3& getConeAxisA() const { return m_axisA; }
 	const btVector3& getConeAxisB() const { return m_axisB; }
 	btScalar getConeHalfAngleA() const { return m_halfAngleA; }
