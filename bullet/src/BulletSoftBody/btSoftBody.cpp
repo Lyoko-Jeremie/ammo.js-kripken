@@ -111,6 +111,11 @@ void	btSoftBody::initDefaults()
 
 	m_windVelocity = btVector3(0,0,0);
 	m_restLengthScale = btScalar(1.0);
+	m_fixedRopeChainEnabled = false;
+	m_fixedRopeChainRestSegmentLength = btScalar(0.0);
+	m_fixedRopeChainIterations = 128;
+	m_fixedRopeChainStretchCapEnabled = false;
+	m_fixedRopeChainMaxLength = btScalar(0.0);
 }
 
 //
@@ -1901,6 +1906,10 @@ void			btSoftBody::solveConstraints()
 			{
 				getSolver(m_cfg.m_psequence[iseq])(this,1,ti);
 			}
+			if (m_fixedRopeChainEnabled || m_fixedRopeChainStretchCapEnabled)
+			{
+				solveFixedRopeChain();
+			}
 		}
 		const btScalar	vc=m_sst.isdt*(1-m_cfg.kDP);
 		for(i=0,ni=m_nodes.size();i<ni;++i)
@@ -1935,6 +1944,123 @@ void			btSoftBody::solveConstraints()
 	/* Apply clusters		*/ 
 	dampClusters();
 	applyClusters(true);
+}
+
+//
+bool			btSoftBody::getFixedRopeChainStretchCapEnabled() const
+{
+	return m_fixedRopeChainStretchCapEnabled;
+}
+
+void			btSoftBody::setFixedRopeChainStretchCapEnabled(bool enabled)
+{
+	m_fixedRopeChainStretchCapEnabled = enabled;
+}
+
+btScalar		btSoftBody::getFixedRopeChainMaxLength() const
+{
+	return m_fixedRopeChainMaxLength;
+}
+
+void			btSoftBody::setFixedRopeChainMaxLength(btScalar maxLength)
+{
+	m_fixedRopeChainMaxLength = maxLength > btScalar(0.0) ? maxLength : btScalar(0.0);
+}
+
+bool			btSoftBody::getFixedRopeChainEnabled() const
+{
+	return m_fixedRopeChainEnabled;
+}
+
+void			btSoftBody::setFixedRopeChainEnabled(bool enabled)
+{
+	m_fixedRopeChainEnabled = enabled;
+}
+
+btScalar		btSoftBody::getFixedRopeChainRestSegmentLength() const
+{
+	return m_fixedRopeChainRestSegmentLength;
+}
+
+void			btSoftBody::setFixedRopeChainRestSegmentLength(btScalar restLength)
+{
+	m_fixedRopeChainRestSegmentLength = restLength > btScalar(0.0) ? restLength : btScalar(0.0);
+}
+
+int				btSoftBody::getFixedRopeChainIterations() const
+{
+	return m_fixedRopeChainIterations;
+}
+
+void			btSoftBody::setFixedRopeChainIterations(int iterations)
+{
+	m_fixedRopeChainIterations = iterations > 0 ? iterations : 1;
+}
+
+//
+void			btSoftBody::solveFixedRopeChain()
+{
+	if (!m_fixedRopeChainEnabled && !m_fixedRopeChainStretchCapEnabled)
+	{
+		return;
+	}
+	const int nodeCount = m_nodes.size();
+	if (nodeCount < 2)
+	{
+		return;
+	}
+	btScalar targetSegmentLength = m_fixedRopeChainRestSegmentLength;
+	if (m_fixedRopeChainEnabled)
+	{
+		if (!(targetSegmentLength > btScalar(0.0)))
+		{
+			return;
+		}
+	}
+	else
+	{
+		if (!(m_fixedRopeChainMaxLength > btScalar(0.0)))
+		{
+			return;
+		}
+		btScalar totalLength = btScalar(0.0);
+		for (int i = 0; i + 1 < nodeCount; ++i)
+		{
+			const btVector3 seg = m_nodes[i + 1].m_x - m_nodes[i].m_x;
+			totalLength += btSqrt(seg.length2());
+		}
+		if (totalLength <= m_fixedRopeChainMaxLength + btScalar(1e-6))
+		{
+			return;
+		}
+		targetSegmentLength = m_fixedRopeChainMaxLength / btScalar(nodeCount - 1);
+	}
+	const int iterations = m_fixedRopeChainIterations > 0 ? m_fixedRopeChainIterations : 1;
+	for (int iter = 0; iter < iterations; ++iter)
+	{
+		for (int i = 0; i + 1 < nodeCount; ++i)
+		{
+			Node& a = m_nodes[i];
+			Node& b = m_nodes[i + 1];
+			const btScalar wa = a.m_im;
+			const btScalar wb = b.m_im;
+			const btScalar wsum = wa + wb;
+			if (!(wsum > btScalar(0.0)))
+			{
+				continue;
+			}
+			const btVector3 delta = b.m_x - a.m_x;
+			const btScalar len2 = delta.length2();
+			if (!(len2 > SIMD_EPSILON))
+			{
+				continue;
+			}
+			const btScalar len = btSqrt(len2);
+			const btScalar corr = (len - targetSegmentLength) / (len * wsum);
+			a.m_x += delta * (corr * wa);
+			b.m_x -= delta * (corr * wb);
+		}
+	}
 }
 
 //

@@ -1427,6 +1427,16 @@ interface btSoftBody {
   btSoftBody upcast(btCollisionObject colObj);
   float getRestLengthScale();
   void setRestLengthScale(float restLength);
+  void setFixedRopeChainEnabled(boolean enabled);
+  boolean getFixedRopeChainEnabled();
+  void setFixedRopeChainRestSegmentLength(float restLength);
+  float getFixedRopeChainRestSegmentLength();
+  void setFixedRopeChainIterations(long iterations);
+  long getFixedRopeChainIterations();
+  void setFixedRopeChainStretchCapEnabled(boolean enabled);
+  boolean getFixedRopeChainStretchCapEnabled();
+  void setFixedRopeChainMaxLength(float maxLength);
+  float getFixedRopeChainMaxLength();
 };
 btSoftBody implements btCollisionObject;
 

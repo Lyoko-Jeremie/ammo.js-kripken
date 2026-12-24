@@ -675,6 +675,11 @@ public:
 	btVector3			m_windVelocity;
 	
 	btScalar        m_restLengthScale;
+	bool			m_fixedRopeChainEnabled;
+	btScalar		m_fixedRopeChainRestSegmentLength;
+	int				m_fixedRopeChainIterations;
+	bool			m_fixedRopeChainStretchCapEnabled;
+	btScalar		m_fixedRopeChainMaxLength;
 	
 	//
 	// Api
@@ -819,6 +824,28 @@ public:
 	btScalar			getRestLengthScale();
 	/* Scale resting length of all springs									*/
 	void				setRestLengthScale(btScalar restLength);
+	/*
+	 * Fixed-length rope chain projection.
+	 * When enabled, each position iteration in solveConstraints() runs a Gauss-Seidel
+	 * pass over consecutive rope nodes (node i, node i+1), moving them to
+	 * m_fixedRopeChainRestSegmentLength using their inverse-mass weights (m_im).
+	 * Velocities are still derived by Bullet from (m_x - m_q) after the position
+	 * iterations; rigid body anchors are still solved by the regular anchor solver.
+	 * Off by default and does not affect other soft bodies or clusters.
+	 */
+	void				setFixedRopeChainEnabled(bool enabled);
+	bool				getFixedRopeChainEnabled() const;
+	void				setFixedRopeChainRestSegmentLength(btScalar restLength);
+	btScalar			getFixedRopeChainRestSegmentLength() const;
+	void				setFixedRopeChainIterations(int iterations);
+	int					getFixedRopeChainIterations() const;
+	void				solveFixedRopeChain();
+	/* Elastic mode upper bound: when enabled without fixed-length mode, links are only projected
+	 * once the total chain length exceeds m_fixedRopeChainMaxLength. */
+	void				setFixedRopeChainStretchCapEnabled(bool enabled);
+	bool				getFixedRopeChainStretchCapEnabled() const;
+	void				setFixedRopeChainMaxLength(btScalar maxLength);
+	btScalar			getFixedRopeChainMaxLength() const;
 	/* Set current state as pose											*/ 
 	void				setPose(		bool bvolume,
 		bool bframe);
