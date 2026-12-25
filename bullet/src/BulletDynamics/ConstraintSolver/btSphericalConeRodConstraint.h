@@ -128,6 +128,70 @@ public:
 	// ERP/CFM 因子。axis 约定：-1=全部；0=距离行；1=A 侧圆锥；2=B 侧圆锥。
 	virtual void setParam(int num, btScalar value, int axis = -1);
 	virtual btScalar getParam(int num, int axis = -1) const;
+
+	// DNA 序列化：完整保存 pivot/长度/圆锥轴与半角/三开关/数值参数；m_lastAngle*/m_lastDistance 为调试派生值不保存。
+	virtual int calculateSerializeBufferSize() const;
+	virtual const char* serialize(void* dataBuffer, btSerializer* serializer) const;
 };
+
+///do not change those serialization structures, it requires an updated sBulletDNAstr/sBulletDNAstr64
+struct btSphericalConeRodConstraintFloatData
+{
+	btTypedConstraintFloatData m_typeConstraintData;
+	btVector3FloatData m_pivotInA;
+	btVector3FloatData m_pivotInB;
+	btVector3FloatData m_axisA;
+	btVector3FloatData m_axisB;
+	float m_length;
+	float m_halfAngleA;
+	float m_halfAngleB;
+	float m_lengthErpFactor;
+	float m_lengthCfm;
+	float m_coneErpFactor;
+	float m_coneCfm;
+	float m_swingDamping;
+	float m_swingCentering;
+	int m_coneAEnabled;
+	int m_coneBEnabled;
+	int m_hardLimitAEnabled;
+	int m_hardLimitBEnabled;
+	int m_softCenteringAEnabled;
+	int m_softCenteringBEnabled;
+	char padding[4];
+};
+
+///do not change those serialization structures, it requires an updated sBulletDNAstr/sBulletDNAstr64
+struct btSphericalConeRodConstraintDoubleData
+{
+	btTypedConstraintDoubleData m_typeConstraintData;
+	btVector3DoubleData m_pivotInA;
+	btVector3DoubleData m_pivotInB;
+	btVector3DoubleData m_axisA;
+	btVector3DoubleData m_axisB;
+	double m_length;
+	double m_halfAngleA;
+	double m_halfAngleB;
+	double m_lengthErpFactor;
+	double m_lengthCfm;
+	double m_coneErpFactor;
+	double m_coneCfm;
+	double m_swingDamping;
+	double m_swingCentering;
+	int m_coneAEnabled;
+	int m_coneBEnabled;
+	int m_hardLimitAEnabled;
+	int m_hardLimitBEnabled;
+	int m_softCenteringAEnabled;
+	int m_softCenteringBEnabled;
+};
+
+#ifdef BT_USE_DOUBLE_PRECISION
+#define btSphericalConeRodConstraintData btSphericalConeRodConstraintDoubleData
+#define btSphericalConeRodConstraintDataName "btSphericalConeRodConstraintDoubleData"
+#else
+#define btSphericalConeRodConstraintData btSphericalConeRodConstraintFloatData
+#define btSphericalConeRodConstraintDataName "btSphericalConeRodConstraintFloatData"
+#endif
+
 
 #endif // BT_SPHERICAL_CONE_ROD_CONSTRAINT_H

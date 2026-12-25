@@ -18,6 +18,9 @@ subject to the following restrictions:
 
 #include "LinearMath/btQuaternion.h"
 #include "BulletCollision/CollisionShapes/btStridingMeshInterface.h"
+#include "BulletCollision/CollisionShapes/btBvhTriangleMeshShape.h"
+#include "LinearMath/btSerializer.h"
+#include <string.h>
 
 
 btConvexTriangleMeshShape ::btConvexTriangleMeshShape (btStridingMeshInterface* meshInterface, bool calcAabb)
@@ -313,3 +316,17 @@ void btConvexTriangleMeshShape::calculatePrincipalAxisTransform(btTransform& pri
    inertia /= volume;
 }
 
+int btConvexTriangleMeshShape::calculateSerializeBufferSize() const
+{
+	return sizeof(btTriangleMeshShapeData);
+}
+
+const char* btConvexTriangleMeshShape::serialize(void* dataBuffer, btSerializer* serializer) const
+{
+	btTriangleMeshShapeData* trimeshData = (btTriangleMeshShapeData*)dataBuffer;
+	memset(trimeshData, 0, sizeof(btTriangleMeshShapeData));
+	btCollisionShape::serialize(&trimeshData->m_collisionShapeData, serializer);
+	m_stridingMesh->serialize(&trimeshData->m_meshInterface, serializer);
+	trimeshData->m_collisionMargin = float(m_collisionMargin);
+	return "btTriangleMeshShapeData";
+}

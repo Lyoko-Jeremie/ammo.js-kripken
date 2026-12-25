@@ -18,6 +18,7 @@ subject to the following restrictions:
 #include "BulletDynamics/Dynamics/btRigidBody.h"
 #include "LinearMath/btTransformUtil.h"
 #include <new>
+#include <string.h>
 
 
 btFixedConstraint::btFixedConstraint(btRigidBody& rbA,btRigidBody& rbB, const btTransform& frameInA,const btTransform& frameInB)
@@ -126,4 +127,27 @@ void btFixedConstraint::getInfo2 (btConstraintInfo2* info)
         info->m_constraintError[(3+j)*info->rowskip] = k * diff[j];
     }
 
+}
+int btFixedConstraint::calculateSerializeBufferSize() const
+{
+	return sizeof(btFixedConstraintData);
+}
+
+const char* btFixedConstraint::serialize(void* dataBuffer, btSerializer* serializer) const
+{
+	btFixedConstraintData* fixedData = (btFixedConstraintData*)dataBuffer;
+	memset(fixedData, 0, sizeof(btFixedConstraintData));
+	btTypedConstraint::serialize(&fixedData->m_typeConstraintData, serializer);
+#ifdef BT_USE_DOUBLE_PRECISION
+	m_pivotInA.serializeDouble(fixedData->m_pivotInA);
+	m_pivotInB.serializeDouble(fixedData->m_pivotInB);
+#else
+	m_pivotInA.serialize(fixedData->m_pivotInA);
+	m_pivotInB.serialize(fixedData->m_pivotInB);
+#endif
+	fixedData->m_relTargetAB[0] = m_relTargetAB.x();
+	fixedData->m_relTargetAB[1] = m_relTargetAB.y();
+	fixedData->m_relTargetAB[2] = m_relTargetAB.z();
+	fixedData->m_relTargetAB[3] = m_relTargetAB.w();
+	return btFixedConstraintDataName;
 }

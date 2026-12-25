@@ -73,7 +73,7 @@ typedef unsigned __int64 uint64_t;
 #ifdef _WIN64
 typedef __int64 intptr_t;
 #else
-typedef long intptr_t;
+typedef int intptr_t;
 #endif
 #define _INTPTR_T_DEFINED
 #endif
@@ -82,7 +82,7 @@ typedef long intptr_t;
 #ifdef _WIN64
 typedef unsigned __int64 uintptr_t;
 #else
-typedef unsigned long uintptr_t;
+typedef unsigned int uintptr_t;
 #endif
 #define _UINTPTR_T_DEFINED
 #endif
@@ -195,7 +195,9 @@ char *includefiles[] = {
 	"../../../src/BulletDynamics/ConstraintSolver/btSliderConstraint.h",
 	"../../../src/BulletDynamics/ConstraintSolver/btGearConstraint.h",
 	"../../../src/BulletDynamics/ConstraintSolver/btContactSolverInfo.h",
-	"../../../src/BulletSoftBody/btSoftBodyData.h",	
+	"../../../src/BulletSoftBody/btSoftBodyData.h",
+	"../../../src/BulletDynamics/ConstraintSolver/btFixedConstraint.h",
+	"../../../src/BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h",	
 	// empty string to indicate end of includefiles
 	""
 };

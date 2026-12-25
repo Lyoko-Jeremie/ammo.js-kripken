@@ -203,7 +203,7 @@ async function testAmmo(label, factory) {
       const pB = c.getPivotInB();
       check('constraint: pivotInA 还原', Math.abs(pA.y() - 1) < 1e-5, `y=${pA.y()}`);
       check('constraint: pivotInB 还原', Math.abs(pB.y() + 1) < 1e-5, `y=${pB.y()}`);
-      check('constraint: 反序列化后单向模式默认 0（DNA 不持久化）', c.getOneWayMode() === 0, `got ${c.getOneWayMode()}`);
+      check('constraint: 反序列化后单向模式保留 1', c.getOneWayMode() === 1, `got ${c.getOneWayMode()}`);
 
       // 用法 1：不传 world，读回后手动加进另一个 world
       const world2 = createWorld(a);
@@ -223,6 +223,120 @@ async function testAmmo(label, factory) {
     check('constraint: with_world 自动入 world', world3.getNumConstraints() === 1, `got ${world3.getNumConstraints()}`);
     check('constraint: with_world body 自动入 world', world3.getNumCollisionObjects() === 2, `got ${world3.getNumCollisionObjects()}`);
     a._ammo_dna_reader_destroy(r2);
+  }
+
+  // 7. convexTriMesh 往返（btConvexTriangleMeshShape serialize + importer 支持）
+  {
+    const v = (x, y, z) => new a.btVector3(x, y, z);
+    const mesh = new a.btTriangleMesh();
+    mesh.addTriangle(v(0, 0, 0), v(1, 0, 0), v(0, 1, 0), false);
+    mesh.addTriangle(v(1, 0, 0), v(1, 1, 0), v(0, 1, 0), false);
+    const shape = new a.btConvexTriangleMeshShape(mesh, true);
+    const bytes = writeWith(a, (w) => a._ammo_dna_writer_write_shape(w, shape.ptr));
+    const r = readWith(a, bytes);
+    check('convexTriMesh: load', r.ok === 1);
+    check('convexTriMesh: 1 个 shape', r.numShapes === 1, `got ${r.numShapes}`);
+    if (r.shapePtr) {
+      const s = a.wrapPointer(r.shapePtr, a.btCollisionShape);
+      check('convexTriMesh: shapeType=3', s.getShapeType() === 3, `got ${s.getShapeType()}`);
+    }
+    r.destroy();
+  }
+
+  // 8. btFixedConstraint 往返（flags bit0）
+  {
+    const world = createWorld(a);
+    const mkBody = (x, y, z) => {
+      const shape = new a.btBoxShape(new a.btVector3(0.5, 0.5, 0.5));
+      const tr = new a.btTransform();
+      tr.setIdentity();
+      tr.setOrigin(new a.btVector3(x, y, z));
+      const info = new a.btRigidBodyConstructionInfo(1, new a.btDefaultMotionState(tr), shape, new a.btVector3(0, 0, 0));
+      const body = new a.btRigidBody(info);
+      world.addRigidBody(body);
+      return body;
+    };
+    const A = mkBody(0, 0, 0);
+    const B = mkBody(0, 2, 0);
+    const ta = new a.btTransform();
+    ta.setIdentity();
+    const tb = new a.btTransform();
+    tb.setIdentity();
+    const fixed = new a.btFixedConstraint(A, B, ta, tb);
+    world.addConstraint(fixed, true);
+    const bytes = writeWith(a, (w) => a._ammo_dna_writer_write_scene(w, world.ptr, 1));
+    const r = readWith(a, bytes);
+    check('fixed: load', r.ok === 1);
+    check('fixed: constraints=1', r.numConstraints === 1, `got ${r.numConstraints}`);
+    if (r.numConstraints === 1) {
+      const c = a.wrapPointer(r.constraintPtr(0), a.btTypedConstraint);
+      check('fixed: constraintType=11', c.getConstraintType() === 11, `got ${c.getConstraintType()}`);
+    }
+    r.destroy();
+  }
+
+  // 9. btSphericalConeRodConstraint 完整参数往返（flags bit0）
+  {
+    const world = createWorld(a);
+    const mkBody = (x, y, z) => {
+      const shape = new a.btBoxShape(new a.btVector3(0.5, 0.5, 0.5));
+      const tr = new a.btTransform();
+      tr.setIdentity();
+      tr.setOrigin(new a.btVector3(x, y, z));
+      const info = new a.btRigidBodyConstructionInfo(1, new a.btDefaultMotionState(tr), shape, new a.btVector3(0, 0, 0));
+      const body = new a.btRigidBody(info);
+      world.addRigidBody(body);
+      return body;
+    };
+    const A = mkBody(0, 0, 0);
+    const B = mkBody(0, 1.2, 0);
+    const rod = new a.btSphericalConeRodConstraint(
+      A,
+      B,
+      new a.btVector3(0.1, -0.2, 0.3),
+      new a.btVector3(-0.4, 0.5, 0.6),
+      1.75,
+    );
+    rod.setConeLimitA(true, new a.btVector3(0.1, 0.9, 0.2), 0.6);
+    rod.setConeLimitB(true, new a.btVector3(-0.2, 0.8, 0.1), 0.8);
+    rod.setConeHardLimitEnabledA(false);
+    rod.setConeSoftCenteringEnabledA(true);
+    rod.setConeHardLimitEnabledB(true);
+    rod.setConeSoftCenteringEnabledB(false);
+    rod.setLengthErpFactor(0.7);
+    rod.setLengthCfm(0.02);
+    rod.setConeErpFactor(0.8);
+    rod.setConeCfm(0.03);
+    rod.setSwingDamping(9);
+    rod.setSwingCentering(30);
+    rod.setOneWayMode(1);
+    world.addConstraint(rod, true);
+    const bytes = writeWith(a, (w) => a._ammo_dna_writer_write_scene(w, world.ptr, 1));
+    const r = readWith(a, bytes);
+    check('coneRod: load', r.ok === 1);
+    check('coneRod: constraints=1', r.numConstraints === 1, `got ${r.numConstraints}`);
+    if (r.numConstraints === 1) {
+      const c = a.wrapPointer(r.constraintPtr(0), a.btSphericalConeRodConstraint);
+      const tc = a.wrapPointer(r.constraintPtr(0), a.btTypedConstraint);
+      check('coneRod: constraintType=12', tc.getConstraintType() === 12, `got ${tc.getConstraintType()}`);
+      check('coneRod: length 保留', Math.abs(c.getLength() - 1.75) < 1e-5, `got ${c.getLength()}`);
+      check('coneRod: halfAngleA 保留', Math.abs(c.getConeHalfAngleA() - 0.6) < 1e-5, `got ${c.getConeHalfAngleA()}`);
+      check('coneRod: halfAngleB 保留', Math.abs(c.getConeHalfAngleB() - 0.8) < 1e-5, `got ${c.getConeHalfAngleB()}`);
+      check(
+        'coneRod: hardA=false softA=true',
+        c.getConeHardLimitEnabledA() === false && c.getConeSoftCenteringEnabledA() === true,
+      );
+      check(
+        'coneRod: hardB=true softB=false',
+        c.getConeHardLimitEnabledB() === true && c.getConeSoftCenteringEnabledB() === false,
+      );
+      check(
+        'coneRod: swing 阻尼/归中保留',
+        Math.abs(c.getSwingDamping() - 9) < 1e-5 && Math.abs(c.getSwingCentering() - 30) < 1e-5,
+      );
+      check('coneRod: oneWay=1 保留', c.getOneWayMode() === 1, `got ${c.getOneWayMode()}`);
+    }
+    r.destroy();
   }
 
   // 模块本身不需要手动销毁

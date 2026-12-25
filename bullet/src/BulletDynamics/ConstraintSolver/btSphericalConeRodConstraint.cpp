@@ -5,6 +5,7 @@
 #include "btSphericalConeRodConstraint.h"
 #include "BulletDynamics/Dynamics/btRigidBody.h"
 #include <new>
+#include <string.h>
 
 static inline void setRowVec3(btScalar* base, int row, int rowskip, const btVector3& v)
 {
@@ -559,4 +560,43 @@ btScalar btSphericalConeRodConstraint::getParam(int num, int axis) const
 			break;
 	}
 	return SIMD_INFINITY;
+}
+
+int btSphericalConeRodConstraint::calculateSerializeBufferSize() const
+{
+	return sizeof(btSphericalConeRodConstraintData);
+}
+
+const char* btSphericalConeRodConstraint::serialize(void* dataBuffer, btSerializer* serializer) const
+{
+	btSphericalConeRodConstraintData* rodData = (btSphericalConeRodConstraintData*)dataBuffer;
+	memset(rodData, 0, sizeof(btSphericalConeRodConstraintData));
+	btTypedConstraint::serialize(&rodData->m_typeConstraintData, serializer);
+#ifdef BT_USE_DOUBLE_PRECISION
+	m_pivotInA.serializeDouble(rodData->m_pivotInA);
+	m_pivotInB.serializeDouble(rodData->m_pivotInB);
+	m_axisA.serializeDouble(rodData->m_axisA);
+	m_axisB.serializeDouble(rodData->m_axisB);
+#else
+	m_pivotInA.serialize(rodData->m_pivotInA);
+	m_pivotInB.serialize(rodData->m_pivotInB);
+	m_axisA.serialize(rodData->m_axisA);
+	m_axisB.serialize(rodData->m_axisB);
+#endif
+	rodData->m_length = m_length;
+	rodData->m_halfAngleA = m_halfAngleA;
+	rodData->m_halfAngleB = m_halfAngleB;
+	rodData->m_lengthErpFactor = m_lengthErpFactor;
+	rodData->m_lengthCfm = m_lengthCfm;
+	rodData->m_coneErpFactor = m_coneErpFactor;
+	rodData->m_coneCfm = m_coneCfm;
+	rodData->m_swingDamping = m_swingDamping;
+	rodData->m_swingCentering = m_swingCentering;
+	rodData->m_coneAEnabled = m_coneAEnabled ? 1 : 0;
+	rodData->m_coneBEnabled = m_coneBEnabled ? 1 : 0;
+	rodData->m_hardLimitAEnabled = m_hardLimitAEnabled ? 1 : 0;
+	rodData->m_hardLimitBEnabled = m_hardLimitBEnabled ? 1 : 0;
+	rodData->m_softCenteringAEnabled = m_softCenteringAEnabled ? 1 : 0;
+	rodData->m_softCenteringBEnabled = m_softCenteringBEnabled ? 1 : 0;
+	return btSphericalConeRodConstraintDataName;
 }

@@ -408,6 +408,8 @@ struct	btTypedConstraintFloatData
 
 	float	m_breakingImpulseThreshold;
 	int		m_isEnabled;
+	int	m_oneWayMode;
+	char			padding[4];
 	
 };
 
@@ -458,7 +460,8 @@ struct	btTypedConstraintDoubleData
 
 	double	m_breakingImpulseThreshold;
 	int		m_isEnabled;
-	char	padding[4];
+	int	m_oneWayMode;
+
 	
 };
 

@@ -67,6 +67,10 @@ public:
 	///of the collision object by the principal transform. This method also computes the volume of the convex mesh.
 	void calculatePrincipalAxisTransform(btTransform& principal, btVector3& inertia, btScalar& volume) const;
 
+	///fills the dataBuffer and returns the struct name (and 0 on failure); uses btTriangleMeshShapeData (mesh interface + margin)
+	virtual	int	calculateSerializeBufferSize() const;
+	virtual	const char*	serialize(void* dataBuffer, btSerializer* serializer) const;
+
 };
 
 

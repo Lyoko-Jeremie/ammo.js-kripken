@@ -16,6 +16,9 @@ subject to the following restrictions:
 #include "btWorldImporter.h"
 #include "btBulletDynamicsCommon.h"
 #include "BulletCollision/Gimpact/btGImpactShape.h"
+#include "BulletCollision/CollisionShapes/btConvexTriangleMeshShape.h"
+#include "BulletDynamics/ConstraintSolver/btFixedConstraint.h"
+#include "BulletDynamics/ConstraintSolver/btSphericalConeRodConstraint.h"
 
 btWorldImporter::btWorldImporter(btDynamicsWorld* world)
 :m_dynamicsWorld(world),
@@ -391,6 +394,27 @@ btCollisionShape* btWorldImporter::convertCollisionShape(  btCollisionShapeData*
 				}
 				break;
 			}
+		case CONVEX_TRIANGLEMESH_SHAPE_PROXYTYPE:
+		{
+			btTriangleMeshShapeData* trimesh = (btTriangleMeshShapeData*)shapeData;
+			btStridingMeshInterfaceData* interfaceData = createStridingMeshInterfaceData(&trimesh->m_meshInterface);
+			btTriangleIndexVertexArray* meshInterface = createMeshInterface(*interfaceData);
+			if (!meshInterface || !meshInterface->getNumSubParts())
+			{
+				return 0;
+			}
+			btVector3 scaling;
+			scaling.deSerializeFloat(trimesh->m_meshInterface.m_scaling);
+			meshInterface->setScaling(scaling);
+			btCollisionShape* convexMeshShape = createConvexTriangleMeshShape(meshInterface);
+			if (convexMeshShape)
+			{
+				convexMeshShape->setMargin(trimesh->m_collisionMargin);
+				convexMeshShape->setLocalScaling(scaling);
+				shape = convexMeshShape;
+			}
+			break;
+		}
 		case TRIANGLE_MESH_SHAPE_PROXYTYPE:
 		{
 			btTriangleMeshShapeData* trimesh = (btTriangleMeshShapeData*)shapeData;
@@ -946,6 +970,64 @@ void	btWorldImporter::convertConstraintFloat(btTypedConstraintFloatData* constra
 				constraint = gear;
 				break;
 			}
+		case FIXED_CONSTRAINT_TYPE:
+			{
+				btFixedConstraintFloatData* fixedData = (btFixedConstraintFloatData*)constraintData;
+				if (rbA && rbB)
+				{
+					btVector3 pivotInA, pivotInB;
+					pivotInA.deSerializeFloat(fixedData->m_pivotInA);
+					pivotInB.deSerializeFloat(fixedData->m_pivotInB);
+					btQuaternion relTargetAB(
+						btScalar(fixedData->m_relTargetAB[0]),
+						btScalar(fixedData->m_relTargetAB[1]),
+						btScalar(fixedData->m_relTargetAB[2]),
+						btScalar(fixedData->m_relTargetAB[3]));
+					btTransform frameInA, frameInB;
+					frameInA.setIdentity();
+					frameInB.setIdentity();
+					frameInA.setOrigin(pivotInA);
+					frameInA.setRotation(relTargetAB);
+					frameInB.setOrigin(pivotInB);
+					constraint = new btFixedConstraint(*rbA, *rbB, frameInA, frameInB);
+					m_allocatedConstraints.push_back(constraint);
+				} else
+				{
+					printf("error: btFixedConstraint requires two rigid bodies\n");
+				}
+				break;
+			}
+		case SPHERICAL_CONE_ROD_CONSTRAINT_TYPE:
+			{
+				btSphericalConeRodConstraintFloatData* rodData = (btSphericalConeRodConstraintFloatData*)constraintData;
+				if (rbA && rbB)
+				{
+					btVector3 pivotInA, pivotInB, axisA, axisB;
+					pivotInA.deSerializeFloat(rodData->m_pivotInA);
+					pivotInB.deSerializeFloat(rodData->m_pivotInB);
+					axisA.deSerializeFloat(rodData->m_axisA);
+					axisB.deSerializeFloat(rodData->m_axisB);
+					btSphericalConeRodConstraint* rod = new btSphericalConeRodConstraint(*rbA, *rbB, pivotInA, pivotInB, btScalar(rodData->m_length));
+					rod->setConeLimitA(rodData->m_coneAEnabled != 0, axisA, btScalar(rodData->m_halfAngleA));
+					rod->setConeLimitB(rodData->m_coneBEnabled != 0, axisB, btScalar(rodData->m_halfAngleB));
+					rod->setConeHardLimitEnabledA(rodData->m_hardLimitAEnabled != 0);
+					rod->setConeHardLimitEnabledB(rodData->m_hardLimitBEnabled != 0);
+					rod->setConeSoftCenteringEnabledA(rodData->m_softCenteringAEnabled != 0);
+					rod->setConeSoftCenteringEnabledB(rodData->m_softCenteringBEnabled != 0);
+					rod->setLengthErpFactor(btScalar(rodData->m_lengthErpFactor));
+					rod->setLengthCfm(btScalar(rodData->m_lengthCfm));
+					rod->setConeErpFactor(btScalar(rodData->m_coneErpFactor));
+					rod->setConeCfm(btScalar(rodData->m_coneCfm));
+					rod->setSwingDamping(btScalar(rodData->m_swingDamping));
+					rod->setSwingCentering(btScalar(rodData->m_swingCentering));
+					constraint = rod;
+					m_allocatedConstraints.push_back(constraint);
+				} else
+				{
+					printf("error: btSphericalConeRodConstraint requires two rigid bodies\n");
+				}
+				break;
+			}
 		default:
 			{
 				printf("unknown constraint type\n");
@@ -961,6 +1043,7 @@ void	btWorldImporter::convertConstraintFloat(btTypedConstraintFloatData* constra
 				constraint->setBreakingImpulseThreshold(constraintData->m_breakingImpulseThreshold);
 				constraint->setEnabled(constraintData->m_isEnabled!=0);
 				constraint->setOverrideNumSolverIterations(constraintData->m_overrideNumSolverIterations);
+				constraint->setOneWayMode(constraintData->m_oneWayMode);
 			}
 
 			if (constraintData->m_name)
@@ -1186,6 +1269,64 @@ void	btWorldImporter::convertConstraintDouble(btTypedConstraintDoubleData* const
 				constraint = gear;
 				break;
 			}
+		case FIXED_CONSTRAINT_TYPE:
+			{
+				btFixedConstraintDoubleData* fixedData = (btFixedConstraintDoubleData*)constraintData;
+				if (rbA && rbB)
+				{
+					btVector3 pivotInA, pivotInB;
+					pivotInA.deSerializeDouble(fixedData->m_pivotInA);
+					pivotInB.deSerializeDouble(fixedData->m_pivotInB);
+					btQuaternion relTargetAB(
+						btScalar(fixedData->m_relTargetAB[0]),
+						btScalar(fixedData->m_relTargetAB[1]),
+						btScalar(fixedData->m_relTargetAB[2]),
+						btScalar(fixedData->m_relTargetAB[3]));
+					btTransform frameInA, frameInB;
+					frameInA.setIdentity();
+					frameInB.setIdentity();
+					frameInA.setOrigin(pivotInA);
+					frameInA.setRotation(relTargetAB);
+					frameInB.setOrigin(pivotInB);
+					constraint = new btFixedConstraint(*rbA, *rbB, frameInA, frameInB);
+					m_allocatedConstraints.push_back(constraint);
+				} else
+				{
+					printf("error: btFixedConstraint requires two rigid bodies\n");
+				}
+				break;
+			}
+		case SPHERICAL_CONE_ROD_CONSTRAINT_TYPE:
+			{
+				btSphericalConeRodConstraintDoubleData* rodData = (btSphericalConeRodConstraintDoubleData*)constraintData;
+				if (rbA && rbB)
+				{
+					btVector3 pivotInA, pivotInB, axisA, axisB;
+					pivotInA.deSerializeDouble(rodData->m_pivotInA);
+					pivotInB.deSerializeDouble(rodData->m_pivotInB);
+					axisA.deSerializeDouble(rodData->m_axisA);
+					axisB.deSerializeDouble(rodData->m_axisB);
+					btSphericalConeRodConstraint* rod = new btSphericalConeRodConstraint(*rbA, *rbB, pivotInA, pivotInB, btScalar(rodData->m_length));
+					rod->setConeLimitA(rodData->m_coneAEnabled != 0, axisA, btScalar(rodData->m_halfAngleA));
+					rod->setConeLimitB(rodData->m_coneBEnabled != 0, axisB, btScalar(rodData->m_halfAngleB));
+					rod->setConeHardLimitEnabledA(rodData->m_hardLimitAEnabled != 0);
+					rod->setConeHardLimitEnabledB(rodData->m_hardLimitBEnabled != 0);
+					rod->setConeSoftCenteringEnabledA(rodData->m_softCenteringAEnabled != 0);
+					rod->setConeSoftCenteringEnabledB(rodData->m_softCenteringBEnabled != 0);
+					rod->setLengthErpFactor(btScalar(rodData->m_lengthErpFactor));
+					rod->setLengthCfm(btScalar(rodData->m_lengthCfm));
+					rod->setConeErpFactor(btScalar(rodData->m_coneErpFactor));
+					rod->setConeCfm(btScalar(rodData->m_coneCfm));
+					rod->setSwingDamping(btScalar(rodData->m_swingDamping));
+					rod->setSwingCentering(btScalar(rodData->m_swingCentering));
+					constraint = rod;
+					m_allocatedConstraints.push_back(constraint);
+				} else
+				{
+					printf("error: btSphericalConeRodConstraint requires two rigid bodies\n");
+				}
+				break;
+			}
 		default:
 			{
 				printf("unknown constraint type\n");
@@ -1201,6 +1342,7 @@ void	btWorldImporter::convertConstraintDouble(btTypedConstraintDoubleData* const
 				constraint->setBreakingImpulseThreshold((btScalar)constraintData->m_breakingImpulseThreshold);
 				constraint->setEnabled(constraintData->m_isEnabled!=0);
 				constraint->setOverrideNumSolverIterations(constraintData->m_overrideNumSolverIterations);
+				constraint->setOneWayMode(constraintData->m_oneWayMode);
 			}
 
 			if (constraintData->m_name)
@@ -1601,7 +1743,9 @@ btBvhTriangleMeshShape* btWorldImporter::createBvhTriangleMeshShape(btStridingMe
 }
 btCollisionShape* btWorldImporter::createConvexTriangleMeshShape(btStridingMeshInterface* trimesh)
 {
-	return 0;
+	btConvexTriangleMeshShape* shape = new btConvexTriangleMeshShape(trimesh);
+	m_allocatedCollisionShapes.push_back(shape);
+	return shape;
 }
 btGImpactMeshShape* btWorldImporter::createGimpactShape(btStridingMeshInterface* trimesh)
 {

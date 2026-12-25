@@ -44,6 +44,35 @@ public:
 		return 0.f;
 	}
 
+	virtual	int	calculateSerializeBufferSize() const;
+	virtual	const char*	serialize(void* dataBuffer, btSerializer* serializer) const;
+
 };
+
+///do not change those serialization structures, it requires an updated sBulletDNAstr/sBulletDNAstr64
+struct btFixedConstraintFloatData
+{
+	btTypedConstraintFloatData m_typeConstraintData;
+	btVector3FloatData m_pivotInA;
+	btVector3FloatData m_pivotInB;
+	float m_relTargetAB[4];
+};
+
+///do not change those serialization structures, it requires an updated sBulletDNAstr/sBulletDNAstr64
+struct btFixedConstraintDoubleData
+{
+	btTypedConstraintDoubleData m_typeConstraintData;
+	btVector3DoubleData m_pivotInA;
+	btVector3DoubleData m_pivotInB;
+	double m_relTargetAB[4];
+};
+
+#ifdef BT_USE_DOUBLE_PRECISION
+#define btFixedConstraintData btFixedConstraintDoubleData
+#define btFixedConstraintDataName "btFixedConstraintDoubleData"
+#else
+#define btFixedConstraintData btFixedConstraintFloatData
+#define btFixedConstraintDataName "btFixedConstraintFloatData"
+#endif
 
 #endif //BT_FIXED_CONSTRAINT_H

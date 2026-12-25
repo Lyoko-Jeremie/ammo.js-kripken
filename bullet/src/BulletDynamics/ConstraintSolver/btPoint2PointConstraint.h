@@ -128,7 +128,7 @@ public:
 ///do not change those serialization structures, it requires an updated sBulletDNAstr/sBulletDNAstr64
 struct	btPoint2PointConstraintFloatData
 {
-	btTypedConstraintData	m_typeConstraintData;
+	btTypedConstraintFloatData	m_typeConstraintData;
 	btVector3FloatData	m_pivotInA;
 	btVector3FloatData	m_pivotInB;
 };
