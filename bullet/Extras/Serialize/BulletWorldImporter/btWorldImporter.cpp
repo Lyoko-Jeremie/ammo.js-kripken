@@ -237,17 +237,18 @@ btCollisionShape* btWorldImporter::convertCollisionShape(  btCollisionShapeData*
 							{
 							case 0:
 								{
-									shape = createCapsuleShapeX(implicitShapeDimensions.getY()+bsd->m_collisionMargin*2,2*implicitShapeDimensions.getX());
+									// implicitShapeDimensions 已是不含 margin 的 (halfHeight, radius, radius)，不要再给半径加 margin*2（否则读回变胖）
+									shape = createCapsuleShapeX(implicitShapeDimensions.getY(),2*implicitShapeDimensions.getX());
 									break;
 								}
 							case 1:
 								{
-									shape = createCapsuleShapeY(implicitShapeDimensions.getX()+bsd->m_collisionMargin*2,2*implicitShapeDimensions.getY());
+									shape = createCapsuleShapeY(implicitShapeDimensions.getX(),2*implicitShapeDimensions.getY());
 									break;
 								}
 							case 2:
 								{
-									shape = createCapsuleShapeZ(implicitShapeDimensions.getX()+bsd->m_collisionMargin*2,2*implicitShapeDimensions.getZ());
+									shape = createCapsuleShapeZ(implicitShapeDimensions.getX(),2*implicitShapeDimensions.getZ());
 									break;
 								}
 							default:
@@ -264,21 +265,30 @@ btCollisionShape* btWorldImporter::convertCollisionShape(  btCollisionShapeData*
 						{
 							btCylinderShapeData* cylData = (btCylinderShapeData*) shapeData;
 							btVector3 halfExtents = implicitShapeDimensions+margin;
+							// 直接按三轴 halfExtents 构造：旧工厂只接受 (radius, halfHeight)，会把 z 覆盖成 x（非对称 cylinder 读回后 z 半宽变成 x）。构造时传入的是「序列化 implicit + margin」，外层 setMargin 会按 btCylinderShape::setMargin 的规则重新调整 implicit，最终还原原始支持半径/半高。
+							btVector3 localScaling;
+							localScaling.deSerializeFloat(bsd->m_localScaling);
 							switch (cylData->m_upAxis)
 							{
 							case 0:
 								{
-									shape = createCylinderShapeX(halfExtents.getY(),halfExtents.getX());
+									btCylinderShapeX* cylShape = new btCylinderShapeX(halfExtents);
+									m_allocatedCollisionShapes.push_back(cylShape);
+									shape = cylShape;
 									break;
 								}
 							case 1:
 								{
-									shape = createCylinderShapeY(halfExtents.getX(),halfExtents.getY());
+									btCylinderShape* cylShape = new btCylinderShape(halfExtents);
+									m_allocatedCollisionShapes.push_back(cylShape);
+									shape = cylShape;
 									break;
 								}
 							case 2:
 								{
-									shape = createCylinderShapeZ(halfExtents.getX(),halfExtents.getZ());
+									btCylinderShapeZ* cylShape = new btCylinderShapeZ(halfExtents);
+									m_allocatedCollisionShapes.push_back(cylShape);
+									shape = cylShape;
 									break;
 								}
 							default:

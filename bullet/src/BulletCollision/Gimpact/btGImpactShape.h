@@ -110,6 +110,8 @@ public:
 		m_localAABB.invalidate();
 		m_needs_update = true;
 		localScaling.setValue(1.f,1.f,1.f);
+		// keep in sync with TrimeshPrimitiveManager default m_margin (0.01): serialize() writes m_collisionMargin
+		m_collisionMargin = btScalar(0.01f);
 	}
 
 
